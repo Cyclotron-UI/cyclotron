@@ -1,0 +1,72 @@
+---
+// A port's downloads, install commands, config snippet and notes: the body of
+// its dialog in Ports.astro.
+import type { Port } from '../data/ports.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  port: Port;
+  /** Absolute URL of /downloads, or '{{base}}' for the page script to fill in. */
+  base: string;
+}
+const { port, base } = Astro.props;
+const install = port.install.replaceAll('{{base}}', base);
+const download = (out: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/downloads/${out}`;
+
+const snippets = [
+  { caption: 'Shell', code: install, install: true },
+  ...(port.configure ? [{ caption: port.configure.caption, code: port.configure.code, install: false }] : []),
+];
+
+// Notes mark code with backticks: odd-numbered pieces of the split are code.
+const notes = port.notes?.map((n) => n.replaceAll('{{base}}', base).split('`'));
+---
+
+<div class="flex flex-wrap gap-2">
+  {port.files.map((f) => (
+    <a class="button bg-background px-[0.95em] py-[0.5em] text-sm" href={download(f.out)} download>
+      <Icon name="download-simple" weight="bold" />
+      {f.label}
+    </a>
+  ))}
+</div>
+
+{snippets.map((s) => (
+  <figure class="overflow-hidden rounded-md border border-border bg-background" data-snippet>
+    <figcaption class="flex items-center justify-between gap-3 border-b border-border py-1 pr-1 pl-3.5">
+      <span class="min-w-0 font-mono text-xs leading-snug text-muted wrap-anywhere">{s.caption}</span>
+      <button
+        type="button"
+        class="group inline-flex flex-none cursor-pointer items-center gap-1.5 rounded px-2 py-1.5 font-mono text-[0.6875rem] leading-none text-dim transition-colors duration-[120ms] hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent data-copied:text-green [:root:not(.js)_&]:hidden"
+        data-copy-pre
+        aria-label={`Copy ${s.install ? 'shell command' : s.caption}`}
+      >
+        <Icon name="copy" weight="bold" class="size-3.5 group-data-copied:hidden" />
+        <Icon name="check" weight="bold" class="hidden size-3.5 group-data-copied:block" />
+        <span class="group-data-copied:hidden">Copy</span>
+        <span class="hidden group-data-copied:inline" aria-live="polite">
+          Copied
+        </span>
+      </button>
+    </figcaption>
+    <pre
+      data-install={s.install || undefined}
+      class="overflow-x-auto px-3.5 py-3 text-[0.78rem] leading-relaxed"
+    ><code>{s.code}</code></pre>
+  </figure>
+))}
+
+{notes && (
+  <aside class="flex gap-2.5 text-sm text-dim" aria-label="Notes" data-notes>
+    <Icon name="info" weight="fill" class="mt-0.5 size-4 flex-none text-muted" />
+    <div class="flex flex-col gap-2 text-pretty">
+      {notes.map((parts) => (
+        <p>
+          {parts.map((t, i) =>
+            i % 2 ? <code class="rounded bg-surface px-1 py-px text-foreground wrap-anywhere">{t}</code> : t,
+          )}
+        </p>
+      ))}
+    </div>
+  </aside>
+)}

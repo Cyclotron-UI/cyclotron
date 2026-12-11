@@ -1,0 +1,100 @@
+# Cyclotron Dark, for k9s.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+k9s:
+  body:
+    fgColor: "#cfcec3"
+    bgColor: "#1a1813"
+    logoColor: "#fd8760"
+  prompt:
+    fgColor: "#cfcec3"
+    bgColor: "#201f19"
+    suggestColor: "#7c766a"
+  info:
+    fgColor: "#fd8760"
+    sectionColor: "#cfcec3"
+    k9sRevColor: "#64c3bd"
+    cpuColor: "#64c3bd"
+    memColor: "#a690c9"
+  help:
+    fgColor: "#cfcec3"
+    bgColor: "#1a1813"
+    keyColor: "#fd8760"
+    numKeyColor: "#e0b669"
+    sectionColor: "#64c3bd"
+  dialog:
+    fgColor: "#cfcec3"
+    bgColor: "#201f19"
+    buttonFgColor: "#cfcec3"
+    buttonBgColor: "#3a382e"
+    buttonFocusFgColor: "#1a1813"
+    buttonFocusBgColor: "#fd8760"
+    labelFgColor: "#fd8760"
+    fieldFgColor: "#cfcec3"
+  frame:
+    border:
+      fgColor: "#323028"
+      focusColor: "#fd8760"
+    menu:
+      fgColor: "#c4beaf"
+      keyColor: "#fd8760"
+      numKeyColor: "#e0b669"
+    crumbs:
+      fgColor: "#1a1813"
+      bgColor: "#7c766a"
+      activeColor: "#fd8760"
+    status:
+      newColor: "#64c3bd"
+      modifyColor: "#75a6cf"
+      addColor: "#77b884"
+      pendingColor: "#c8b362"
+      errorColor: "#fe7a6a"
+      highlightColor: "#fd8760"
+      killColor: "#7c766a"
+      completedColor: "#7c766a"
+    title:
+      fgColor: "#cfcec3"
+      bgColor: "#1a1813"
+      highlightColor: "#fd8760"
+      counterColor: "#e0b669"
+      filterColor: "#64c3bd"
+  views:
+    charts:
+      bgColor: "#1a1813"
+      defaultDialColors:
+        - "#64c3bd"
+        - "#fe7a6a"
+      defaultChartColors:
+        - "#64c3bd"
+        - "#fe7a6a"
+    table:
+      fgColor: "#cfcec3"
+      bgColor: "#1a1813"
+      cursorFgColor: "#cfcec3"
+      cursorBgColor: "#3a382e"
+      markColor: "#c8b362"
+      header:
+        fgColor: "#c4beaf"
+        bgColor: "#1a1813"
+        sorterColor: "#fd8760"
+        selectedSortColumnColor: "#fd8760"
+    xray:
+      fgColor: "#cfcec3"
+      bgColor: "#1a1813"
+      cursorColor: "#3a382e"
+      cursorTextColor: "#cfcec3"
+      graphicColor: "#64c3bd"
+      showIcons: false
+    yaml:
+      keyColor: "#64c3bd"
+      colonColor: "#c4beaf"
+      valueColor: "#cfcec3"
+    logs:
+      fgColor: "#cfcec3"
+      bgColor: "#1a1813"
+      indicator:
+        fgColor: "#cfcec3"
+        bgColor: "#201f19"
+        toggleOnColor: "#77b884"
+        toggleOffColor: "#7c766a"

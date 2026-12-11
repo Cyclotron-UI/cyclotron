@@ -1,0 +1,105 @@
+---
+// The grayscale test. Each variant's nine accents beside the same nine hues
+// picked the usual way, at one fixed HSL lightness. "Remove the color" fades
+// every swatch to oklch(L 0 0), its perceptual lightness alone: Cyclotron's
+// accents settle into a nearly even grey, the HSL set into a staircase.
+import palette from '../data/palette.json';
+import { source } from '../data/source';
+import { hslHex, hslHue, oklch } from '../lib/oklch';
+
+const accents = ['red', 'orange', 'amber', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink'] as const;
+const hsl = { light: 45, dark: 65 } as const;
+
+const cards = (['light', 'dark'] as const).map((v) => {
+  // Cyclotron's lightness is its source value; the HSL comparison's is measured from its hex.
+  const set = (colors: { hex: string; l: number }[]) => {
+    const swatches = colors.map((c, i) => ({ role: accents[i], ...c }));
+    const ls = swatches.map((s) => s.l);
+    return { swatches, spread: Math.max(...ls) - Math.min(...ls) };
+  };
+  return {
+    v,
+    title: v === 'light' ? 'On Cyclotron Light' : 'On Cyclotron Dark',
+    rows: [
+      { label: 'Cyclotron', ...set(accents.map((r) => ({ hex: palette[v][r], l: source(v, r).l }))) },
+      {
+        label: `Same hues at HSL lightness ${hsl[v]}%`,
+        ...set(
+          accents.map((r) => hslHex(hslHue(palette.light[r]), 65, hsl[v])).map((hex) => ({ hex, l: oklch(hex).l })),
+        ),
+      },
+    ],
+  };
+});
+---
+
+<figure class="uniformity" data-uniformity>
+  <div class="mb-6 flex flex-wrap items-center gap-4">
+    <button type="button" class="button button-primary" data-toggle aria-pressed="false">
+      <span data-label>Remove the color</span>
+    </button>
+    <p class="text-sm text-dim">Each swatch fades to its OKLCH lightness alone, with no hue or chroma.</p>
+  </div>
+
+  <div class="grid gap-5 min-[900px]:grid-cols-2">
+    {cards.map((card) => (
+      <div data-variant={card.v} class="rounded-card border border-border bg-background p-6">
+        <p class="mb-5 text-sm font-semibold text-foreground">{card.title}</p>
+        {card.rows.map((row, i) => (
+          <div class:list={[i && 'mt-6']}>
+            <div class="mb-2 flex items-baseline justify-between gap-4 font-mono text-xs">
+              <span class:list={[i ? 'text-muted' : 'text-foreground']}>{row.label}</span>
+              <span class="text-muted">
+                spread{' '}
+                <strong class:list={['font-semibold', i ? 'text-red' : 'text-green']}>{row.spread.toFixed(0)}</strong> L
+              </span>
+            </div>
+            <div class="grid grid-cols-9 gap-1">
+              {row.swatches.map((s) => (
+                <div class="min-w-0 text-center" title={`${s.role}: ${s.hex}, L ${s.l.toFixed(1)}`}>
+                  <span
+                    class="swatch block h-14 rounded-[5px]"
+                    style={`--color:${s.hex};--grey:oklch(${s.l.toFixed(2)}% 0 0)`}
+                  ></span>
+                  <span class="mt-1 block font-mono text-[10px] text-muted">{s.l.toFixed(0)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <figcaption class="mt-4 max-w-[70ch] text-sm text-dim text-pretty">
+    The numbers are OKLCH lightness, 0 to 100. HSL calls its row equally light, yet the yellow, green and teal look far
+    lighter than the purple.
+  </figcaption>
+</figure>
+
+<style>
+  .swatch {
+    background: var(--color);
+    transition: background-color 700ms ease;
+  }
+  [data-uniformity].grey .swatch {
+    background: var(--grey);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .swatch {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-uniformity]').forEach((fig) => {
+    const button = fig.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const label = button.querySelector('[data-label]')!;
+    button.addEventListener('click', () => {
+      const grey = fig.classList.toggle('grey');
+      button.setAttribute('aria-pressed', String(grey));
+      label.textContent = grey ? 'Bring the color back' : 'Remove the color';
+    });
+  });
+</script>

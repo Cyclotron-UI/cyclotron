@@ -1,0 +1,52 @@
+# Cyclotron Light, for WezTerm.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+[colors]
+foreground = "#2a2920"
+background = "#f2f0e8"
+
+cursor_bg = "#b84820"
+cursor_fg = "#f2f0e8"
+cursor_border = "#b84820"
+compose_cursor = "#a07828"
+
+selection_fg = "#2a2920"
+selection_bg = "#cbc8bc"
+
+scrollbar_thumb = "#cbc8bc"
+split = "#d4d1c7"
+visual_bell = "#e9e7df"
+
+# border, red, green, yellow, blue, purple, teal, fg
+ansi = ["#d4d1c7", "#b83a2e", "#3a7a4a", "#8a7520", "#3a6a90", "#6a558a", "#188580", "#2a2920"]
+# dim, orange, green, yellow, blue, pink, teal, fg
+brights = ["#4a4538", "#b84820", "#3a7a4a", "#8a7520", "#3a6a90", "#a85878", "#188580", "#2a2920"]
+
+[colors.tab_bar]
+background = "#e9e7df"
+inactive_tab_edge = "#d4d1c7"
+
+[colors.tab_bar.active_tab]
+bg_color = "#f2f0e8"
+fg_color = "#2a2920"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#e9e7df"
+fg_color = "#8a8478"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#cbc8bc"
+fg_color = "#2a2920"
+
+[colors.tab_bar.new_tab]
+bg_color = "#e9e7df"
+fg_color = "#8a8478"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#cbc8bc"
+fg_color = "#2a2920"
+
+[metadata]
+name = "Cyclotron Light"
+author = "Generated from tokens/cyclotron.json"

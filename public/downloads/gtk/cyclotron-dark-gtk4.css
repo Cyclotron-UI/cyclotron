@@ -1,0 +1,116 @@
+/* Cyclotron Dark for GTK 4 and libadwaita.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Color overrides only: they apply whatever the system style is, so use the
+ * variant that matches it. Load from gtk.css with:  @import url("cyclotron.css");
+ */
+
+/* libadwaita 1.5 and earlier */
+@define-color accent_color #fd8760;
+@define-color accent_bg_color #fd8760;
+@define-color accent_fg_color #1a1813;
+@define-color destructive_color #fe7a6a;
+@define-color destructive_bg_color #fe7a6a;
+@define-color destructive_fg_color #1a1813;
+@define-color success_color #77b884;
+@define-color success_bg_color #77b884;
+@define-color success_fg_color #1a1813;
+@define-color warning_color #c8b362;
+@define-color warning_bg_color #c8b362;
+@define-color warning_fg_color #1a1813;
+@define-color error_color #fe7a6a;
+@define-color error_bg_color #fe7a6a;
+@define-color error_fg_color #1a1813;
+@define-color window_bg_color #201f19;
+@define-color window_fg_color #cfcec3;
+@define-color view_bg_color #1a1813;
+@define-color view_fg_color #cfcec3;
+@define-color headerbar_bg_color #201f19;
+@define-color headerbar_fg_color #cfcec3;
+@define-color headerbar_border_color #323028;
+@define-color headerbar_backdrop_color #1a1813;
+@define-color headerbar_shade_color #0000005c;
+@define-color headerbar_darker_shade_color #000000e6;
+@define-color sidebar_bg_color #201f19;
+@define-color sidebar_fg_color #cfcec3;
+@define-color sidebar_backdrop_color #1a1813;
+@define-color sidebar_border_color #323028;
+@define-color sidebar_shade_color #0000005c;
+@define-color secondary_sidebar_bg_color #201f19;
+@define-color secondary_sidebar_fg_color #cfcec3;
+@define-color secondary_sidebar_backdrop_color #1a1813;
+@define-color secondary_sidebar_border_color #323028;
+@define-color secondary_sidebar_shade_color #0000005c;
+@define-color card_bg_color #292720;
+@define-color card_fg_color #cfcec3;
+@define-color card_shade_color #0000005c;
+@define-color thumbnail_bg_color #292720;
+@define-color thumbnail_fg_color #cfcec3;
+@define-color dialog_bg_color #2d2b23;
+@define-color dialog_fg_color #cfcec3;
+@define-color popover_bg_color #2d2b23;
+@define-color popover_fg_color #cfcec3;
+@define-color popover_shade_color #0000005c;
+@define-color shade_color #0000005c;
+@define-color scrollbar_outline_color #00000080;
+
+/* libadwaita 1.6 and later */
+:root {
+  --accent-color: #fd8760;
+  --accent-bg-color: #fd8760;
+  --accent-fg-color: #1a1813;
+  --destructive-color: #fe7a6a;
+  --destructive-bg-color: #fe7a6a;
+  --destructive-fg-color: #1a1813;
+  --success-color: #77b884;
+  --success-bg-color: #77b884;
+  --success-fg-color: #1a1813;
+  --warning-color: #c8b362;
+  --warning-bg-color: #c8b362;
+  --warning-fg-color: #1a1813;
+  --error-color: #fe7a6a;
+  --error-bg-color: #fe7a6a;
+  --error-fg-color: #1a1813;
+  --window-bg-color: #201f19;
+  --window-fg-color: #cfcec3;
+  --view-bg-color: #1a1813;
+  --view-fg-color: #cfcec3;
+  --headerbar-bg-color: #201f19;
+  --headerbar-fg-color: #cfcec3;
+  --headerbar-border-color: #323028;
+  --headerbar-backdrop-color: #1a1813;
+  --headerbar-shade-color: #0000005c;
+  --headerbar-darker-shade-color: #000000e6;
+  --sidebar-bg-color: #201f19;
+  --sidebar-fg-color: #cfcec3;
+  --sidebar-backdrop-color: #1a1813;
+  --sidebar-border-color: #323028;
+  --sidebar-shade-color: #0000005c;
+  --secondary-sidebar-bg-color: #201f19;
+  --secondary-sidebar-fg-color: #cfcec3;
+  --secondary-sidebar-backdrop-color: #1a1813;
+  --secondary-sidebar-border-color: #323028;
+  --secondary-sidebar-shade-color: #0000005c;
+  --card-bg-color: #292720;
+  --card-fg-color: #cfcec3;
+  --card-shade-color: #0000005c;
+  --thumbnail-bg-color: #292720;
+  --thumbnail-fg-color: #cfcec3;
+  --dialog-bg-color: #2d2b23;
+  --dialog-fg-color: #cfcec3;
+  --popover-bg-color: #2d2b23;
+  --popover-fg-color: #cfcec3;
+  --popover-shade-color: #0000005c;
+  --shade-color: #0000005c;
+  --scrollbar-outline-color: #00000080;
+  --accent-blue: #75a6cf;
+  --accent-teal: #64c3bd;
+  --accent-green: #77b884;
+  --accent-yellow: #c8b362;
+  --accent-orange: #fd8760;
+  --accent-red: #fe7a6a;
+  --accent-pink: #eb94b5;
+  --accent-purple: #a690c9;
+  --accent-slate: #7c766a;
+}

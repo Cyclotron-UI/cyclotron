@@ -1,0 +1,97 @@
+/* Cyclotron Light for Pygments' HTML output.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Styles the .highlight markup from Pygments' HtmlFormatter, Rouge, MkDocs
+ * codehilite and Pelican.
+ */
+
+.highlight,
+.highlighttable { color-scheme: light; }
+
+.highlight { background: #f2f0e8; color: #2a2920; }
+.highlight .hll { background-color: #cbc8bc; }
+
+td.linenos .normal,
+span.linenos { color: #8a8478; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special,
+span.linenos.special { color: #2a2920; background-color: #cbc8bc; padding-left: 5px; padding-right: 5px; }
+
+.highlight .w { color: #8a8478 }
+.highlight .esc { color: #2a2920 }
+.highlight .err { color: #b83a2e }
+.highlight .x { color: #2a2920 }
+.highlight .k { color: #b84820 }
+.highlight .kc { color: #a07828 }
+.highlight .kd { color: #b84820 }
+.highlight .kn { color: #a85878 }
+.highlight .kp { color: #b84820 }
+.highlight .kr { color: #b84820 }
+.highlight .kt { color: #8a7520 }
+.highlight .n { color: #2a2920 }
+.highlight .na { color: #188580 }
+.highlight .nb { color: #3a6a90 }
+.highlight .bp { color: #b84820 }
+.highlight .nc { color: #8a7520 }
+.highlight .no { color: #a07828 }
+.highlight .nd { color: #a85878 }
+.highlight .ni { color: #a07828 }
+.highlight .ne { color: #8a7520 }
+.highlight .nf { color: #188580 }
+.highlight .fm { color: #188580 }
+.highlight .py { color: #2a2920 }
+.highlight .nl { color: #a85878 }
+.highlight .nn { color: #3a6a90 }
+.highlight .nx { color: #2a2920 }
+.highlight .nt { color: #b84820 }
+.highlight .nv { color: #2a2920 }
+.highlight .vc { color: #2a2920 }
+.highlight .vg { color: #2a2920 }
+.highlight .vi { color: #2a2920 }
+.highlight .vm { color: #3a6a90 }
+.highlight .l { color: #a07828 }
+.highlight .ld { color: #a07828 }
+.highlight .s { color: #3a7a4a }
+.highlight .sa { color: #6a558a }
+.highlight .sb { color: #3a7a4a }
+.highlight .sc { color: #3a7a4a }
+.highlight .dl { color: #3a7a4a }
+.highlight .sd { color: #3a7a4a }
+.highlight .s2 { color: #3a7a4a }
+.highlight .se { color: #a07828 }
+.highlight .sh { color: #3a7a4a }
+.highlight .si { color: #a07828 }
+.highlight .sx { color: #3a7a4a }
+.highlight .sr { color: #3a7a4a }
+.highlight .s1 { color: #3a7a4a }
+.highlight .ss { color: #a07828 }
+.highlight .m { color: #a07828 }
+.highlight .mb { color: #a07828 }
+.highlight .mf { color: #a07828 }
+.highlight .mh { color: #a07828 }
+.highlight .mi { color: #a07828 }
+.highlight .il { color: #a07828 }
+.highlight .mo { color: #a07828 }
+.highlight .o { color: #4a4538 }
+.highlight .ow { color: #b84820 }
+.highlight .p { color: #4a4538 }
+.highlight .pm { color: #4a4538 }
+.highlight .c { color: #8a8478; font-style: italic }
+.highlight .ch { color: #8a8478; font-style: italic }
+.highlight .cm { color: #8a8478; font-style: italic }
+.highlight .cp { color: #a85878 }
+.highlight .cpf { color: #3a7a4a }
+.highlight .c1 { color: #8a8478; font-style: italic }
+.highlight .cs { color: #8a8478; font-weight: bold; font-style: italic }
+.highlight .g { color: #2a2920 }
+.highlight .gd { color: #b83a2e }
+.highlight .ge { color: #2a2920; font-style: italic }
+.highlight .gr { color: #b83a2e }
+.highlight .gh { color: #b84820; font-weight: bold }
+.highlight .gi { color: #3a7a4a }
+.highlight .go { color: #4a4538 }
+.highlight .gp { color: #8a8478; font-weight: bold }
+.highlight .gs { color: #2a2920; font-weight: bold }
+.highlight .gu { color: #188580; font-weight: bold }
+.highlight .ges { color: #2a2920; font-weight: bold; font-style: italic }
+.highlight .gt { color: #b83a2e }

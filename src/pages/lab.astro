@@ -1,0 +1,166 @@
+---
+// Scratch page: candidate visualizations of Cyclotron's perceptual
+// uniformity, side by side, to pick one for the home page. Not linked.
+import Base from '../layouts/Base.astro';
+import PolarChart from '../components/PolarChart.astro';
+import palette from '../data/palette.json';
+import { source } from '../data/source';
+import { contrast, hslHex, hslHue, oklch } from '../lib/oklch';
+
+const accents = ['red', 'orange', 'amber', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink'] as const;
+const variants = ['light', 'dark'] as const;
+
+// The naive alternative: the same hues, picked in HSL at one fixed "lightness"
+// (45% for light backgrounds, 65% for dark), the way most palettes are built.
+const naive = (v: (typeof variants)[number]) =>
+  accents.map((role) => hslHex(hslHue(palette.light[role]), 65, v === 'light' ? 45 : 65));
+
+const rows = variants.map((v) => {
+  const cy = accents.map((role) => palette[v][role]);
+  const nv = naive(v);
+  return {
+    v,
+    bg: palette[v].bg,
+    cy: cy.map((hex, i) => ({ role: accents[i], hex, ...source(v, accents[i]), cr: contrast(hex, palette[v].bg) })),
+    nv: nv.map((hex, i) => ({ role: accents[i], hex, ...oklch(hex), cr: contrast(hex, palette[v].bg) })),
+  };
+});
+
+// C: hue × lightness plot geometry
+const W = 560,
+  H = 300,
+  padL = 36,
+  padB = 26,
+  padT = 10;
+const x = (h: number) => padL + (h / 360) * (W - padL - 10);
+const y = (l: number) => padT + (1 - l / 100) * (H - padT - padB);
+const line = (pts: { h: number; l: number }[]) =>
+  [...pts]
+    .sort((a, b) => a.h - b.h)
+    .map((p, i) => `${i ? 'L' : 'M'}${x(p.h).toFixed(1)},${y(p.l).toFixed(1)}`)
+    .join(' ');
+---
+
+<Base title="Cyclotron lab" description="Candidate visualizations">
+  <main class="wrap space-y-24 py-16">
+    <h1 class="text-4xl">Uniformity, four ways</h1>
+
+    <!-- A -->
+    <section class="!border-0 !p-0">
+      <p class="eyebrow">A · Polar: hue × lightness</p>
+      <div class="max-w-[440px]">
+        <PolarChart />
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="!p-0">
+      <p class="eyebrow mt-12">B · The grayscale test</p>
+      <h2>Take the color away</h2>
+      <p class="lede mb-8">
+        Each accent above, its lightness alone below. Cyclotron's accents collapse to nearly one grey; a palette picked
+        at one HSL lightness collapses to a staircase.
+      </p>
+      <div class="grid gap-6 min-[900px]:grid-cols-2">
+        {rows.map((r) => (
+          <div data-variant={r.v} class="space-y-5 rounded-card border border-border bg-background p-6">
+            {[
+              ['Cyclotron ' + (r.v === 'light' ? 'Light' : 'Dark'), r.cy],
+              ['Same hues, HSL ' + (r.v === 'light' ? '45%' : '65%'), r.nv],
+            ].map(([label, set]) => (
+              <div>
+                <p class="mb-2 font-mono text-xs text-muted">{label as string}</p>
+                <div class="grid grid-cols-9 overflow-hidden rounded-md">
+                  {(set as typeof r.cy).map((d) => (
+                    <span class="h-10" style={`background:${d.hex}`} title={d.role}></span>
+                  ))}
+                  {(set as typeof r.cy).map((d) => (
+                    <span class="h-10" style={`background:oklch(${d.l}% 0 0)`} title={`L ${d.l.toFixed(0)}`}></span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- C -->
+    <section class="!p-0">
+      <p class="eyebrow mt-12">C · Hue × lightness</p>
+      <h2>A flat line across the wheel</h2>
+      <p class="lede mb-8">Lightness of each accent by hue. Cyclotron draws two flat lines 20 apart; HSL zigzags.</p>
+      <figure class="max-w-[640px]">
+        <svg viewBox={`0 0 ${W} ${H}`} class="w-full overflow-visible">
+          {[0, 25, 50, 75, 100].map((l) => (
+            <>
+              <line x1={padL} x2={W - 10} y1={y(l)} y2={y(l)} class="stroke-border" />
+              <text
+                x={padL - 6}
+                y={y(l)}
+                text-anchor="end"
+                dominant-baseline="middle"
+                class="fill-muted font-mono text-[10px]"
+              >
+                {l}
+              </text>
+            </>
+          ))}
+          {[0, 90, 180, 270, 360].map((h) => (
+            <text x={x(h)} y={H - 6} text-anchor="middle" class="fill-muted font-mono text-[10px]">
+              {h}°
+            </text>
+          ))}
+          {rows.map((r) => (
+            <path d={line(r.nv)} class="fill-none stroke-muted" stroke-dasharray="4 4" stroke-width="1.5" />
+          ))}
+          {rows.map((r) => (
+            <path d={line(r.cy)} class="fill-none stroke-foreground" stroke-width="2" />
+          ))}
+          {rows.flatMap((r) =>
+            r.nv.map((d) => (
+              <circle cx={x(d.h)} cy={y(d.l)} r="4" fill={d.hex} class="stroke-background" stroke-width="1.5" />
+            )),
+          )}
+          {rows.flatMap((r) =>
+            r.cy.map((d) => (
+              <circle cx={x(d.h)} cy={y(d.l)} r="6.5" fill={d.hex} class="stroke-background" stroke-width="2" />
+            )),
+          )}
+        </svg>
+        <figcaption class="mt-2 text-sm text-dim">
+          Solid: Cyclotron Dark (top) and Light. Dashed: the same hues at HSL 65% and 45%.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- D -->
+    <section class="!p-0">
+      <p class="eyebrow mt-12">D · Contrast against the background</p>
+      <h2>Every accent equally readable</h2>
+      <p class="lede mb-8">WCAG contrast of each accent on its own background.</p>
+      <div class="grid gap-6 min-[900px]:grid-cols-2">
+        {rows.map((r) => (
+          <div data-variant={r.v} class="rounded-card border border-border bg-background p-6">
+            {[
+              ['Cyclotron', r.cy],
+              ['HSL', r.nv],
+            ].map(([label, set]) => (
+              <div class="mb-5">
+                <p class="mb-2 font-mono text-xs text-muted">{label as string}</p>
+                <div class="flex h-32 items-end gap-1.5">
+                  {(set as typeof r.cy).map((d) => (
+                    <div class="flex flex-1 flex-col items-center justify-end gap-1 h-full">
+                      <span class="font-mono text-[10px] text-dim">{d.cr.toFixed(1)}</span>
+                      <span class="w-full rounded-t" style={`height:${(d.cr / 9) * 100}%;background:${d.hex}`}></span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

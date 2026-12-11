@@ -1,0 +1,90 @@
+# Cyclotron Light, git's own colors.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+#
+# Include from ~/.gitconfig:
+#   [include]
+#       path = ~/.config/git/cyclotron-light.gitconfig
+
+[color]
+	ui = auto
+
+[color "diff"]
+	context = "#4a4538"
+	meta = "#2a2920" bold
+	frag = "#3a6a90"
+	func = "#188580"
+	old = "#b83a2e"
+	new = "#3a7a4a"
+	commit = "#a07828"
+	whitespace = normal "#ffc6bc"
+	oldMoved = "#6a558a"
+	newMoved = "#188580"
+	oldMovedAlternative = "#6a558a" italic
+	newMovedAlternative = "#188580" italic
+	oldMovedDimmed = "#8a8478"
+	newMovedDimmed = "#8a8478"
+
+[color "status"]
+	header = "#8a8478"
+	branch = "#b84820" bold
+	localBranch = "#b84820"
+	remoteBranch = "#3a6a90"
+	added = "#3a7a4a"
+	updated = "#3a7a4a"
+	changed = "#3a6a90"
+	untracked = "#8a8478"
+	unmerged = "#b83a2e" bold
+	nobranch = "#b83a2e" bold
+
+[color "branch"]
+	current = "#b84820" bold
+	local = "#2a2920"
+	remote = "#3a6a90"
+	upstream = "#188580"
+	plain = "#4a4538"
+
+[color "decorate"]
+	HEAD = "#b84820" bold
+	branch = "#3a7a4a"
+	remoteBranch = "#3a6a90"
+	tag = "#8a7520"
+	stash = "#6a558a"
+	grafted = "#a85878"
+
+[color "grep"]
+	match = "#8a7520" bold
+	matchContext = "#8a7520" bold
+	matchSelected = "#8a7520" bold
+	filename = "#6a558a"
+	lineNumber = "#8a8478"
+	column = "#8a8478"
+	function = "#188580"
+	separator = "#4a4538"
+	context = "#4a4538"
+	selected = "#2a2920"
+
+[color "interactive"]
+	prompt = "#b84820" bold
+	header = "#8a8478"
+	help = "#4a4538"
+	error = "#b83a2e" bold
+
+[color "blame"]
+	highlightRecent = "#4a4538"
+	repeatedLines = "#8a8478"
+
+[color "push"]
+	error = "#b83a2e" bold
+
+[color "remote"]
+	hint = "#3a6a90"
+	warning = "#8a7520"
+	success = "#3a7a4a"
+	error = "#b83a2e" bold
+
+[color "transport"]
+	rejected = "#b83a2e" bold
+
+[color "advice"]
+	hint = "#8a8478"

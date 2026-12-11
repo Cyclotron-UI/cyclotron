@@ -1,0 +1,29 @@
+# Cyclotron Dark, for Warp.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+name: Cyclotron Dark
+accent: "#fd8760"
+cursor: "#fd8760"
+background: "#1a1813"
+foreground: "#cfcec3"
+details: darker
+terminal_colors:
+  normal:
+    black: "#323028" # border
+    red: "#fe7a6a" # red
+    green: "#77b884" # green
+    yellow: "#c8b362" # yellow
+    blue: "#75a6cf" # blue
+    magenta: "#a690c9" # purple
+    cyan: "#64c3bd" # teal
+    white: "#cfcec3" # fg
+  bright:
+    black: "#c4beaf" # dim
+    red: "#fd8760" # orange
+    green: "#77b884" # green
+    yellow: "#c8b362" # yellow
+    blue: "#75a6cf" # blue
+    magenta: "#eb94b5" # pink
+    cyan: "#64c3bd" # teal
+    white: "#cfcec3" # fg

@@ -1,0 +1,158 @@
+---
+// The palette on one polar chart in OKLCH: hue is the angle (0° at the top,
+// clockwise) and lightness the distance from the center (black at the
+// center, white at the rim). Perceptual uniformity reads as geometry:
+//
+// - Each variant's accents form a ring: every hue at about the same lightness.
+// - The dark ring sits 20 points outside the light one, at the same angles:
+//   Dark is Light with lightness raised and hue kept.
+// - The neutrals line up along one spoke: a single warm hue, spread across
+//   lightness to carry the contrast.
+import palette from '../data/palette.json';
+import { source } from '../data/source';
+
+const accents = ['red', 'orange', 'amber', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink'] as const;
+const neutrals = ['bg', 'surface', 'highlight', 'border', 'muted', 'dim', 'fg'] as const;
+const variants = ['light', 'dark'] as const;
+
+const size = 400;
+const c0 = size / 2;
+const R = 160; // rim radius, L = 100
+
+const at = (l: number, h: number) => {
+  const a = (h * Math.PI) / 180;
+  const r = (l / 100) * R;
+  return { x: c0 + r * Math.sin(a), y: c0 - r * Math.cos(a) };
+};
+
+const accentDots = variants.flatMap((v) =>
+  accents.map((role) => {
+    const o = source(v, role);
+    return { role, v, hex: palette[v][role], o, ...at(o.l, o.h) };
+  }),
+);
+const neutralDots = variants.flatMap((v) =>
+  neutrals.map((role) => {
+    const o = source(v, role);
+    return { role, v, hex: palette[v][role], o, ...at(o.l, o.h) };
+  }),
+);
+const meanL = (v: (typeof variants)[number]) =>
+  accentDots.filter((d) => d.v === v).reduce((s, d) => s + d.o.l, 0) / accents.length;
+const rings = variants.map((v) => ({ v, l: meanL(v) }));
+const labels = accents.map((role) => {
+  const h = source('light', role).h;
+  const a = (h * Math.PI) / 180;
+  const r = R + 16;
+  const x = c0 + r * Math.sin(a);
+  return { role, x, y: c0 - r * Math.cos(a), anchor: Math.abs(x - c0) < 12 ? 'middle' : x > c0 ? 'start' : 'end' };
+});
+const guides = [25, 50, 75];
+---
+
+<figure class="polar">
+  <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-labelledby="polar-title polar-desc">
+    <title id="polar-title">The Cyclotron palette in OKLCH</title>
+    <desc id="polar-desc">
+      Hue is the angle and lightness the distance from the center. The light accents form a ring near lightness
+      {rings[0].l.toFixed(0)}, the dark accents a ring near {rings[1].l.toFixed(0)}, and the neutrals line up along a
+      single warm hue.
+    </desc>
+    <defs>
+      <radialGradient id="polar-lightness">
+        <stop offset="0" stop-color="oklch(0% 0 0)" />
+        <stop offset="0.25" stop-color="oklch(25% 0 0)" />
+        <stop offset="0.5" stop-color="oklch(50% 0 0)" />
+        <stop offset="0.75" stop-color="oklch(75% 0 0)" />
+        <stop offset="1" stop-color="oklch(100% 0 0)" />
+      </radialGradient>
+    </defs>
+    <circle cx={c0} cy={c0} r={R} fill="url(#polar-lightness)" class="disc" />
+    {guides.map((l) => (
+      <>
+        <circle cx={c0} cy={c0} r={(l / 100) * R} class="guide" />
+        <text x={c0 + 3} y={c0 - (l / 100) * R + 10} class="guide-label">
+          L {l}
+        </text>
+      </>
+    ))}
+    {rings.map((r) => (
+      <circle cx={c0} cy={c0} r={(r.l / 100) * R} class:list={['band', r.v]} />
+    ))}
+    {neutralDots.map((d) => (
+      <rect x={d.x - 3.5} y={d.y - 3.5} width="7" height="7" rx="1.5" fill={d.hex} class="neutral">
+        <title>{`${d.role} (${d.v}): L ${d.o.l.toFixed(0)}, hue ${d.o.h.toFixed(0)}°`}</title>
+      </rect>
+    ))}
+    {accentDots.map((d) => (
+      <circle cx={d.x} cy={d.y} r="7.5" fill={d.hex} class="accent">
+        <title>{`${d.role} (${d.v}): L ${d.o.l.toFixed(0)}, chroma ${d.o.c.toFixed(3)}, hue ${d.o.h.toFixed(0)}°`}</title>
+      </circle>
+    ))}
+    {labels.map((l) => (
+      <text x={l.x} y={l.y} text-anchor={l.anchor} dominant-baseline="middle" class="label">
+        {l.role}
+      </text>
+    ))}
+  </svg>
+  <figcaption>
+    <strong>Hue</strong> runs around the circle and <strong>lightness</strong> outward, from black at the center to
+    white at the rim. The inner ring of dots is Cyclotron Light's accents, the outer ring Cyclotron Dark's: every hue at
+    nearly the same lightness, and each dark accent straight out from its light one. The squares along one spoke are the
+    neutrals, all on one warm hue.
+  </figcaption>
+</figure>
+
+<style>
+  .polar {
+    margin: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .disc {
+    stroke: var(--color-border);
+  }
+  .guide {
+    fill: none;
+    stroke: oklch(100% 0 0 / 0.14);
+    stroke-width: 1;
+  }
+  .guide-label {
+    font: 9px var(--font-mono);
+    fill: oklch(100% 0 0 / 0.55);
+  }
+  .band {
+    fill: none;
+    stroke-width: 22;
+    stroke-opacity: 0.16;
+  }
+  .band.light {
+    stroke: oklch(100% 0 0);
+  }
+  .band.dark {
+    stroke: oklch(100% 0 0);
+  }
+  .accent {
+    stroke: oklch(100% 0 0 / 0.85);
+    stroke-width: 1.25;
+  }
+  .neutral {
+    stroke: oklch(50% 0 0 / 0.9);
+    stroke-width: 1;
+  }
+  .label {
+    font: 500 11px var(--font-mono);
+    fill: var(--color-foreground);
+  }
+  figcaption {
+    margin-top: 1rem;
+    color: var(--color-dim);
+    font-size: 0.875rem;
+    text-wrap: pretty;
+  }
+</style>

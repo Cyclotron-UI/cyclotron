@@ -1,0 +1,100 @@
+/* Cyclotron for the VitePress default theme.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Import it from .vitepress/theme/index.ts after the default theme.
+ */
+
+:root {
+  --vp-c-bg: #f2f0e8;
+  --vp-c-bg-alt: #e9e7df;
+  --vp-c-bg-elv: #f2f0e8;
+  --vp-c-bg-soft: #e9e7df;
+  --vp-c-border: #cbc8bc;
+  --vp-c-divider: #d4d1c7;
+  --vp-c-gutter: #d4d1c7;
+  --vp-c-text-1: #2a2920;
+  --vp-c-text-2: #4a4538;
+  --vp-c-text-3: #8a8478;
+  --vp-c-default-1: #cbc8bc;
+  --vp-c-default-2: #d4d1c7;
+  --vp-c-default-3: #e9e7df;
+  --vp-c-default-soft: #8a847824;
+  --vp-c-brand-1: #b84820;
+  --vp-c-brand-2: #934224;
+  --vp-c-brand-3: #b84820;
+  --vp-c-brand-soft: #b8482024;
+  --vp-c-tip-1: #188580;
+  --vp-c-tip-2: #296d66;
+  --vp-c-tip-3: #188580;
+  --vp-c-tip-soft: #18858024;
+  --vp-c-note-1: #3a6a90;
+  --vp-c-note-2: #385972;
+  --vp-c-note-3: #3a6a90;
+  --vp-c-note-soft: #3a6a9024;
+  --vp-c-important-1: #6a558a;
+  --vp-c-important-2: #594a6e;
+  --vp-c-important-3: #6a558a;
+  --vp-c-important-soft: #6a558a24;
+  --vp-c-warning-1: #8a7520;
+  --vp-c-warning-2: #706124;
+  --vp-c-warning-3: #8a7520;
+  --vp-c-warning-soft: #8a752024;
+  --vp-c-danger-1: #b83a2e;
+  --vp-c-danger-2: #93392c;
+  --vp-c-danger-3: #b83a2e;
+  --vp-c-danger-soft: #b83a2e24;
+  --vp-button-brand-text: #f2f0e8;
+  --vp-button-brand-hover-text: #f2f0e8;
+  --vp-button-brand-active-text: #f2f0e8;
+  --vp-code-block-bg: #e9e7df;
+  --vp-code-bg: #e9e7df;
+  --vp-code-color: #2a2920;
+}
+
+.dark {
+  --vp-c-bg: #1a1813;
+  --vp-c-bg-alt: #201f19;
+  --vp-c-bg-elv: #1a1813;
+  --vp-c-bg-soft: #201f19;
+  --vp-c-border: #3a382e;
+  --vp-c-divider: #323028;
+  --vp-c-gutter: #323028;
+  --vp-c-text-1: #cfcec3;
+  --vp-c-text-2: #c4beaf;
+  --vp-c-text-3: #7c766a;
+  --vp-c-default-1: #3a382e;
+  --vp-c-default-2: #323028;
+  --vp-c-default-3: #201f19;
+  --vp-c-default-soft: #7c766a24;
+  --vp-c-brand-1: #fd8760;
+  --vp-c-brand-2: #f49b7a;
+  --vp-c-brand-3: #fd8760;
+  --vp-c-brand-soft: #fd876024;
+  --vp-c-tip-1: #64c3bd;
+  --vp-c-tip-2: #84c6bf;
+  --vp-c-tip-3: #64c3bd;
+  --vp-c-tip-soft: #64c3bd24;
+  --vp-c-note-1: #75a6cf;
+  --vp-c-note-2: #8cb0cd;
+  --vp-c-note-3: #75a6cf;
+  --vp-c-note-soft: #75a6cf24;
+  --vp-c-important-1: #a690c9;
+  --vp-c-important-2: #b0a0c8;
+  --vp-c-important-3: #a690c9;
+  --vp-c-important-soft: #a690c924;
+  --vp-c-warning-1: #c8b362;
+  --vp-c-warning-2: #caba7d;
+  --vp-c-warning-3: #c8b362;
+  --vp-c-warning-soft: #c8b36224;
+  --vp-c-danger-1: #fe7a6a;
+  --vp-c-danger-2: #f69281;
+  --vp-c-danger-3: #fe7a6a;
+  --vp-c-danger-soft: #fe7a6a24;
+  --vp-button-brand-text: #1a1813;
+  --vp-button-brand-hover-text: #1a1813;
+  --vp-button-brand-active-text: #1a1813;
+  --vp-code-block-bg: #201f19;
+  --vp-code-bg: #201f19;
+  --vp-code-color: #cfcec3;
+}

@@ -1,0 +1,9 @@
+{
+  // The port generators run directly under Node (`node scripts/build.ts`), so they
+  // import with .ts extensions and use top-level await and import.meta.
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["**/*"]
+}

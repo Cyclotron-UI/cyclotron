@@ -1,0 +1,64 @@
+{
+  "alfredtheme": {
+    "result": {
+      "textSpacing": 6,
+      "subtext": {
+        "size": 12,
+        "colorSelected": "#4A4538FF",
+        "font": "System Light",
+        "color": "#8A8478FF"
+      },
+      "shortcut": {
+        "size": 14,
+        "colorSelected": "#4A4538FF",
+        "font": "System Light",
+        "color": "#8A8478FF"
+      },
+      "backgroundSelected": "#CBC8BCFF",
+      "text": {
+        "size": 20,
+        "colorSelected": "#B84820FF",
+        "font": "System Light",
+        "color": "#2A2920FF"
+      },
+      "iconPaddingHorizontal": 8,
+      "roundness": 8,
+      "paddingVertical": 6,
+      "iconSize": 38
+    },
+    "search": {
+      "backgroundSelected": "#CBC8BCFF",
+      "paddingHorizontal": 8,
+      "spacing": 10,
+      "text": {
+        "size": 30,
+        "colorSelected": "#2A2920FF",
+        "font": "System Light",
+        "color": "#2A2920FF"
+      },
+      "background": "#F2F0E800",
+      "roundness": 8,
+      "paddingVertical": 6
+    },
+    "window": {
+      "color": "#F2F0E8FF",
+      "paddingHorizontal": 10,
+      "width": 620,
+      "borderPadding": 0,
+      "borderColor": "#D4D1C7FF",
+      "blur": 0,
+      "roundness": 12,
+      "paddingVertical": 10
+    },
+    "credit": "Generated from tokens/cyclotron.json",
+    "separator": {
+      "color": "#D4D1C7FF",
+      "thickness": 1
+    },
+    "scrollbar": {
+      "color": "#D4D1C7FF",
+      "thickness": 2
+    },
+    "name": "Cyclotron Light"
+  }
+}

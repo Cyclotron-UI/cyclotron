@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/familjen-grotesk';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/martian-mono/wdth.css';
+import '../styles/global.css';
+import Cursor from '../components/Cursor.astro';
+import PostHog from '../components/PostHog.astro';
+import palette from '../data/palette.json';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={palette.light.bg} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={palette.dark.bg} media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Cyclotron" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>{title}</title>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <PostHog />
+  </head>
+  <body>
+    <slot />
+    <Cursor />
+  </body>
+</html>

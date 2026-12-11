@@ -1,0 +1,67 @@
+/* Cyclotron: the palette as OKLCH custom properties.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Each line notes the hex its OKLCH value resolves to.
+ *
+ * --cyclotron-light-* and --cyclotron-dark-* are the fixed variants.
+ * --cyclotron-* picks one with light-dark(), following color-scheme:
+ * the system appearance by default, or set color-scheme: light or dark
+ * on any element to pin it.
+ */
+
+:root {
+  --cyclotron-light-bg:        oklch(95.45% 0.0108 95.2); /* #f2f0e8 */
+  --cyclotron-light-surface:   oklch(92.73% 0.0109 95.2); /* #e9e7df */
+  --cyclotron-light-highlight: oklch(83.18% 0.0168 95.3); /* #cbc8bc */
+  --cyclotron-light-border:    oklch(86.03% 0.0140 93.0); /* #d4d1c7 */
+  --cyclotron-light-muted:     oklch(61.51% 0.0191 84.6); /* #8a8478 */
+  --cyclotron-light-dim:       oklch(39.13% 0.0221 89.5); /* #4a4538 */
+  --cyclotron-light-fg:        oklch(27.89% 0.0160 102.1); /* #2a2920 */
+  --cyclotron-light-red:       oklch(53.11% 0.1643 29.1); /* #b83a2e */
+  --cyclotron-light-orange:    oklch(54.69% 0.1542 38.7); /* #b84820 */
+  --cyclotron-light-amber:     oklch(59.78% 0.1069 81.0); /* #a07828 */
+  --cyclotron-light-yellow:    oklch(56.67% 0.1038 94.6); /* #8a7520 */
+  --cyclotron-light-green:     oklch(52.40% 0.1002 149.9); /* #3a7a4a */
+  --cyclotron-light-teal:      oklch(55.91% 0.0912 190.0); /* #188580 */
+  --cyclotron-light-blue:      oklch(50.72% 0.0803 244.2); /* #3a6a90 */
+  --cyclotron-light-purple:    oklch(49.29% 0.0858 301.6); /* #6a558a */
+  --cyclotron-light-pink:      oklch(56.47% 0.1109 355.9); /* #a85878 */
+
+  --cyclotron-dark-bg:        oklch(20.95% 0.0100 88.8); /* #1a1813 */
+  --cyclotron-dark-surface:   oklch(23.82% 0.0112 99.4); /* #201f19 */
+  --cyclotron-dark-highlight: oklch(33.94% 0.0171 97.9); /* #3a382e */
+  --cyclotron-dark-border:    oklch(30.85% 0.0141 95.5); /* #323028 */
+  --cyclotron-dark-muted:     oklch(56.76% 0.0194 84.6); /* #7c766a */
+  --cyclotron-dark-dim:       oklch(80.22% 0.0217 88.7); /* #c4beaf */
+  --cyclotron-dark-fg:        oklch(84.91% 0.0150 102.5); /* #cfcec3 */
+  --cyclotron-dark-red:       oklch(73.03% 0.1641 28.7); /* #fe7a6a */
+  --cyclotron-dark-orange:    oklch(74.66% 0.1535 38.9); /* #fd8760 */
+  --cyclotron-dark-amber:     oklch(79.77% 0.1072 81.4); /* #e0b669 */
+  --cyclotron-dark-yellow:    oklch(76.76% 0.1045 95.2); /* #c8b362 */
+  --cyclotron-dark-green:     oklch(72.48% 0.1006 149.7); /* #77b884 */
+  --cyclotron-dark-teal:      oklch(75.76% 0.0908 190.0); /* #64c3bd */
+  --cyclotron-dark-blue:      oklch(70.59% 0.0799 244.5); /* #75a6cf */
+  --cyclotron-dark-purple:    oklch(69.35% 0.0854 301.9); /* #a690c9 */
+  --cyclotron-dark-pink:      oklch(76.44% 0.1117 355.8); /* #eb94b5 */
+}
+
+:root {
+  color-scheme: light dark;
+  --cyclotron-bg:        light-dark(var(--cyclotron-light-bg), var(--cyclotron-dark-bg));
+  --cyclotron-surface:   light-dark(var(--cyclotron-light-surface), var(--cyclotron-dark-surface));
+  --cyclotron-highlight: light-dark(var(--cyclotron-light-highlight), var(--cyclotron-dark-highlight));
+  --cyclotron-border:    light-dark(var(--cyclotron-light-border), var(--cyclotron-dark-border));
+  --cyclotron-muted:     light-dark(var(--cyclotron-light-muted), var(--cyclotron-dark-muted));
+  --cyclotron-dim:       light-dark(var(--cyclotron-light-dim), var(--cyclotron-dark-dim));
+  --cyclotron-fg:        light-dark(var(--cyclotron-light-fg), var(--cyclotron-dark-fg));
+  --cyclotron-red:       light-dark(var(--cyclotron-light-red), var(--cyclotron-dark-red));
+  --cyclotron-orange:    light-dark(var(--cyclotron-light-orange), var(--cyclotron-dark-orange));
+  --cyclotron-amber:     light-dark(var(--cyclotron-light-amber), var(--cyclotron-dark-amber));
+  --cyclotron-yellow:    light-dark(var(--cyclotron-light-yellow), var(--cyclotron-dark-yellow));
+  --cyclotron-green:     light-dark(var(--cyclotron-light-green), var(--cyclotron-dark-green));
+  --cyclotron-teal:      light-dark(var(--cyclotron-light-teal), var(--cyclotron-dark-teal));
+  --cyclotron-blue:      light-dark(var(--cyclotron-light-blue), var(--cyclotron-dark-blue));
+  --cyclotron-purple:    light-dark(var(--cyclotron-light-purple), var(--cyclotron-dark-purple));
+  --cyclotron-pink:      light-dark(var(--cyclotron-light-pink), var(--cyclotron-dark-pink));
+}

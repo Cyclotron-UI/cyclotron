@@ -1,0 +1,38 @@
+# Cyclotron Dark, for matplotlib.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+axes.prop_cycle: cycler('color', ['75a6cf', 'fd8760', '77b884', 'fe7a6a', 'a690c9', 'e0b669', 'eb94b5', '7c766a', 'c8b362', '64c3bd'])
+
+figure.facecolor: 1a1813
+figure.edgecolor: 1a1813
+savefig.facecolor: auto
+savefig.edgecolor: auto
+
+text.color: cfcec3
+
+axes.facecolor: 1a1813
+axes.edgecolor: 7c766a
+axes.labelcolor: c4beaf
+axes.titlecolor: cfcec3
+
+xtick.color: 7c766a
+ytick.color: 7c766a
+xtick.labelcolor: c4beaf
+ytick.labelcolor: c4beaf
+
+grid.color: 323028
+
+legend.facecolor: 201f19
+legend.edgecolor: 323028
+legend.labelcolor: cfcec3
+
+patch.facecolor: 75a6cf
+patch.edgecolor: 1a1813
+hatch.color: 7c766a
+
+boxplot.boxprops.color: c4beaf
+boxplot.whiskerprops.color: c4beaf
+boxplot.capprops.color: c4beaf
+boxplot.medianprops.color: fd8760
+boxplot.flierprops.markeredgecolor: 7c766a

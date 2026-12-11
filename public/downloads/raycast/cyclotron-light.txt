@@ -1,0 +1,1 @@
+raycast://theme?author=Cyclotron&version=1&name=Cyclotron%20Light&appearance=light&colors=%23F2F0E8,%23E9E7DF,%232A2920,%23B84820,%23B84820,%23B83A2E,%23B84820,%238A7520,%233A7A4A,%233A6A90,%236A558A,%23A85878

@@ -1,0 +1,50 @@
+{
+  "schemes": [
+    {
+      "name": "Cyclotron Dark",
+      "background": "#1a1813",
+      "foreground": "#cfcec3",
+      "cursorColor": "#fd8760",
+      "selectionBackground": "#3a382e",
+      "black": "#323028",
+      "red": "#fe7a6a",
+      "green": "#77b884",
+      "yellow": "#c8b362",
+      "blue": "#75a6cf",
+      "purple": "#a690c9",
+      "cyan": "#64c3bd",
+      "white": "#cfcec3",
+      "brightBlack": "#c4beaf",
+      "brightRed": "#fd8760",
+      "brightGreen": "#77b884",
+      "brightYellow": "#c8b362",
+      "brightBlue": "#75a6cf",
+      "brightPurple": "#eb94b5",
+      "brightCyan": "#64c3bd",
+      "brightWhite": "#cfcec3"
+    },
+    {
+      "name": "Cyclotron Light",
+      "background": "#f2f0e8",
+      "foreground": "#2a2920",
+      "cursorColor": "#b84820",
+      "selectionBackground": "#cbc8bc",
+      "black": "#d4d1c7",
+      "red": "#b83a2e",
+      "green": "#3a7a4a",
+      "yellow": "#8a7520",
+      "blue": "#3a6a90",
+      "purple": "#6a558a",
+      "cyan": "#188580",
+      "white": "#2a2920",
+      "brightBlack": "#4a4538",
+      "brightRed": "#b84820",
+      "brightGreen": "#3a7a4a",
+      "brightYellow": "#8a7520",
+      "brightBlue": "#3a6a90",
+      "brightPurple": "#a85878",
+      "brightCyan": "#188580",
+      "brightWhite": "#2a2920"
+    }
+  ]
+}

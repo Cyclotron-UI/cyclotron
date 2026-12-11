@@ -1,0 +1,221 @@
+---
+import palette from '../data/palette.json';
+import { sourceCss } from '../data/source';
+
+interface Props {
+  variant: 'light' | 'dark';
+}
+const { variant } = Astro.props;
+const p = palette[variant];
+
+const groups: { name: string; roles: { role: keyof typeof p; use: string }[] }[] = [
+  {
+    name: 'Neutrals',
+    roles: [
+      { role: 'bg', use: 'Background' },
+      { role: 'surface', use: 'Status line, floats' },
+      { role: 'highlight', use: 'Selection' },
+      { role: 'border', use: 'Splits, invisibles' },
+      { role: 'muted', use: 'Comments, gutter' },
+      { role: 'dim', use: 'Operators' },
+      { role: 'fg', use: 'Text' },
+    ],
+  },
+  {
+    name: 'Accents',
+    roles: [
+      { role: 'orange', use: 'Keywords, cursor' },
+      { role: 'red', use: 'Errors, deletions' },
+      { role: 'amber', use: 'Numbers, constants' },
+      { role: 'yellow', use: 'Types, search' },
+      { role: 'green', use: 'Strings, additions' },
+      { role: 'teal', use: 'Functions' },
+      { role: 'blue', use: 'Modules, info' },
+      { role: 'purple', use: 'Storage classes' },
+      { role: 'pink', use: 'Preprocessor' },
+    ],
+  },
+];
+
+// The terminal's sixteen ANSI slots, as the Ghostty and Terminal.app ports lay them out.
+const ansi: (keyof typeof p)[] = [
+  'border',
+  'red',
+  'green',
+  'yellow',
+  'blue',
+  'purple',
+  'teal',
+  'fg',
+  'dim',
+  'orange',
+  'green',
+  'yellow',
+  'blue',
+  'pink',
+  'teal',
+  'fg',
+];
+
+// Label each ANSI swatch with whichever of the variant's bg/fg contrasts more against it.
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const labelColor = (hex: string) => (contrast(hex, p.bg) >= contrast(hex, p.fg) ? p.bg : p.fg);
+---
+
+<div class="palette" data-variant={variant}>
+  <h3>{variant === 'light' ? 'Cyclotron Light' : 'Cyclotron Dark'}</h3>
+  {groups.map((g) => (
+    <div class="group">
+      <p class="group-name">{g.name}</p>
+      <ul>
+        {g.roles.map(({ role, use }) => (
+          <li>
+            <button type="button" class="swatch" data-copy={p[role]} title={`Copy ${p[role]}`}>
+              <span class="chip" style={`background:${p[role]}`}></span>
+              <span class="name">
+                <span class="role">{role}</span>
+                <span class="use">{use}</span>
+              </span>
+              <span class="values">
+                <code class="hex">{p[role]}</code>
+                <code class="lch">{sourceCss(variant, role)}</code>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <div class="group">
+    <p class="group-name">Terminal ANSI 0–15</p>
+    <div class="ansi">
+      {ansi.map((role, i) => (
+        <span style={`--c:${p[role]};--label:${labelColor(p[role])}`} title={`${i}: ${role} ${p[role]}`}>
+          {i}
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .palette {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    min-width: 0;
+  }
+  h3 {
+    margin: 0 0 1.25rem;
+    font-size: 1.25rem;
+  }
+  .group + .group {
+    margin-top: 1.25rem;
+  }
+  .group-name {
+    margin: 0 0 0.5rem;
+    font: 500 0.6875rem/1 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .swatch {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    width: calc(100% + 16px);
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .swatch:hover {
+    background: var(--color-surface);
+  }
+  .chip {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-foreground) 14%, transparent);
+  }
+  .name,
+  .values {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .values {
+    align-items: flex-end;
+  }
+  .role {
+    font-weight: 600;
+  }
+  .use,
+  .lch {
+    font-size: 0.75rem;
+    color: var(--color-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hex {
+    color: var(--color-foreground);
+  }
+  .lch {
+    color: var(--color-muted);
+  }
+  .swatch.copied .hex {
+    color: var(--color-green);
+  }
+  .ansi {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .ansi span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.6;
+    background: var(--c);
+    border: 1px solid color-mix(in oklab, var(--color-foreground) 14%, transparent);
+    border-radius: 4px;
+    font: 600 0.75rem/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    /* Hidden until hover; transparent text keeps the box size fixed. */
+    color: transparent;
+    transition: color 160ms ease-out;
+  }
+  .ansi span:hover {
+    color: var(--label);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ansi span {
+      transition: none;
+    }
+  }
+</style>

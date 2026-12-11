@@ -1,0 +1,366 @@
+/* Cyclotron for JupyterLab: recolors JupyterLab Light and Dark.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Save as custom/custom.css in the Jupyter config directory (jupyter
+ * --config-dir) and start JupyterLab with custom CSS on (--custom-css, or
+ * c.LabApp.custom_css = True). Needs JupyterLab 4.1 or later.
+ */
+
+/* Cyclotron Dark: over JupyterLab Dark */
+body[data-jp-theme-light='false'] {
+  --jp-layout-color0: #1a1813;
+  --jp-layout-color1: #1a1813;
+  --jp-layout-color2: #201f19;
+  --jp-layout-color3: #3a382e;
+  --jp-layout-color4: #7c766a;
+  --jp-inverse-layout-color0: #cfcec3;
+  --jp-inverse-layout-color1: #cfcec3;
+  --jp-inverse-layout-color2: #c4beaf;
+  --jp-inverse-layout-color3: #7c766a;
+  --jp-inverse-layout-color4: #7c766a;
+  --jp-border-color0: #3a382e;
+  --jp-border-color1: #323028;
+  --jp-border-color2: #323028;
+  --jp-border-color3: #201f19;
+  --jp-inverse-border-color: #7c766a;
+  --jp-ui-font-color0: #cfcec3;
+  --jp-ui-font-color1: #cfcec3;
+  --jp-ui-font-color2: #c4beaf;
+  --jp-ui-font-color3: #7c766a;
+  --jp-ui-inverse-font-color0: #1a1813;
+  --jp-ui-inverse-font-color1: #1a1813;
+  --jp-ui-inverse-font-color2: #201f19;
+  --jp-ui-inverse-font-color3: #323028;
+  --jp-content-font-color0: #cfcec3;
+  --jp-content-font-color1: #cfcec3;
+  --jp-content-font-color2: #c4beaf;
+  --jp-content-font-color3: #7c766a;
+  --jp-content-link-color: #64c3bd;
+  --jp-content-link-visited-color: #a690c9;
+  --jp-content-link-hover-color: #fd8760;
+  --jp-brand-color0: #fd8760;
+  --jp-brand-color1: #fd8760;
+  --jp-brand-color2: #9a5840;
+  --jp-brand-color3: #573729;
+  --jp-brand-color4: #37271e;
+  --jp-accent-color0: #64c3bd;
+  --jp-accent-color1: #64c3bd;
+  --jp-accent-color2: #487973;
+  --jp-accent-color3: #324640;
+  --jp-warn-color0: #c8b362;
+  --jp-warn-color1: #c8b362;
+  --jp-warn-color2: #7c7041;
+  --jp-warn-color3: #48412a;
+  --jp-error-color0: #fe7a6a;
+  --jp-error-color1: #fe7a6a;
+  --jp-error-color2: #9b5145;
+  --jp-error-color3: #57342b;
+  --jp-success-color0: #77b884;
+  --jp-success-color1: #77b884;
+  --jp-success-color2: #517253;
+  --jp-success-color3: #354331;
+  --jp-info-color0: #75a6cf;
+  --jp-info-color1: #75a6cf;
+  --jp-info-color2: #4f697d;
+  --jp-info-color3: #343e45;
+  --jp-cell-editor-background: #201f19;
+  --jp-cell-editor-border-color: #323028;
+  --jp-cell-editor-box-shadow: inset 0 0 2px #fd8760;
+  --jp-cell-editor-active-background: #201f19;
+  --jp-cell-editor-active-border-color: #fd8760;
+  --jp-cell-prompt-not-active-font-color: #7c766a;
+  --jp-cell-inprompt-font-color: #75a6cf;
+  --jp-cell-outprompt-font-color: #fd8760;
+  --jp-notebook-select-background: #201f19;
+  --jp-notebook-multiselected-color: #fd87602e;
+  --jp-rendermime-error-background: #2d1b18;
+  --jp-rendermime-table-row-background: #201f19;
+  --jp-rendermime-table-row-hover-background: #3a382e;
+  --jp-toolbar-background: #1a1813;
+  --jp-toolbar-border-color: #323028;
+  --jp-toolbar-active-background: #201f19;
+  --jp-input-background: #201f19;
+  --jp-input-hover-background: #3a382e;
+  --jp-input-active-background: #1a1813;
+  --jp-input-border-color: #323028;
+  --jp-input-active-border-color: #fd8760;
+  --jp-input-box-shadow: inset 0 0 2px #fd8760;
+  --jp-input-active-box-shadow-color: #fd87604d;
+  --jp-focus-outline-color: #fd8760;
+  --jp-switch-color: #7c766a;
+  --jp-switch-true-position-color: #fd8760;
+  --jp-scrollbar-background-color: #201f19;
+  --jp-accept-color-normal: #fd8760;
+  --jp-accept-color-hover: #f89370;
+  --jp-accept-color-active: #f29e80;
+  --jp-accept-color-foreground: #1a1813;
+  --jp-accept-outline-color: #fd8760;
+  --jp-warn-color-normal: #fe7a6a;
+  --jp-warn-color-hover: #f98978;
+  --jp-warn-color-active: #f49685;
+  --jp-warn-color-foreground: #1a1813;
+  --jp-warn-outline-color: #fe7a6a;
+  --jp-reject-color-normal: #3a382e;
+  --jp-reject-color-hover: #4d4a3f;
+  --jp-reject-color-active: #615c51;
+  --jp-reject-color-foreground: #cfcec3;
+  --jp-reject-outline-color: #7c766a;
+  --jp-editor-selected-background: #3a382e;
+  --jp-editor-selected-focused-background: #3a382e;
+  --jp-editor-cursor-color: #fd8760;
+  --jp-search-selected-match-background-color: #64c3bd;
+  --jp-search-selected-match-color: #1a1813;
+  --jp-search-unselected-match-background-color: #c8b362;
+  --jp-search-unselected-match-color: #1a1813;
+  --jp-mirror-editor-keyword-color: #fd8760;
+  --jp-mirror-editor-atom-color: #e0b669;
+  --jp-mirror-editor-number-color: #e0b669;
+  --jp-mirror-editor-def-color: #64c3bd;
+  --jp-mirror-editor-variable-color: #cfcec3;
+  --jp-mirror-editor-variable-2-color: #fd8760;
+  --jp-mirror-editor-variable-3-color: #c8b362;
+  --jp-mirror-editor-punctuation-color: #c4beaf;
+  --jp-mirror-editor-property-color: #cfcec3;
+  --jp-mirror-editor-operator-color: #c4beaf;
+  --jp-mirror-editor-comment-color: #7c766a;
+  --jp-mirror-editor-string-color: #77b884;
+  --jp-mirror-editor-string-2-color: #77b884;
+  --jp-mirror-editor-meta-color: #eb94b5;
+  --jp-mirror-editor-qualifier-color: #c8b362;
+  --jp-mirror-editor-builtin-color: #c8b362;
+  --jp-mirror-editor-bracket-color: #c4beaf;
+  --jp-mirror-editor-tag-color: #fd8760;
+  --jp-mirror-editor-attribute-color: #64c3bd;
+  --jp-mirror-editor-header-color: #fd8760;
+  --jp-mirror-editor-quote-color: #c4beaf;
+  --jp-mirror-editor-link-color: #64c3bd;
+  --jp-mirror-editor-error-color: #fe7a6a;
+  --jp-mirror-editor-hr-color: #323028;
+  --jp-icon-contrast-color0: #a690c9;
+  --jp-icon-contrast-color1: #77b884;
+  --jp-icon-contrast-color2: #eb94b5;
+  --jp-icon-contrast-color3: #75a6cf;
+  --jp-completer-type-background1: #75a6cf;
+  --jp-completer-type-background2: #fd8760;
+  --jp-completer-type-background3: #77b884;
+  --jp-completer-type-background4: #fe7a6a;
+  --jp-completer-type-background5: #a690c9;
+  --jp-completer-type-background6: #e0b669;
+  --jp-completer-type-background7: #eb94b5;
+  --jp-completer-type-background8: #7c766a;
+  --jp-completer-type-background9: #c8b362;
+  --jp-completer-type-background10: #64c3bd;
+}
+
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-black-fg { color: #323028; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-black-bg { background-color: #323028; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-red-fg { color: #fe7a6a; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-red-bg { background-color: #fe7a6a; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-green-fg { color: #77b884; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-green-bg { background-color: #77b884; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-yellow-fg { color: #c8b362; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-yellow-bg { background-color: #c8b362; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-blue-fg { color: #75a6cf; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-blue-bg { background-color: #75a6cf; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-magenta-fg { color: #a690c9; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-magenta-bg { background-color: #a690c9; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-cyan-fg { color: #64c3bd; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-cyan-bg { background-color: #64c3bd; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-white-fg { color: #cfcec3; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-white-bg { background-color: #cfcec3; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-black-intense-fg { color: #c4beaf; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-black-intense-bg { background-color: #c4beaf; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-red-intense-fg { color: #fd8760; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-red-intense-bg { background-color: #fd8760; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-green-intense-fg { color: #77b884; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-green-intense-bg { background-color: #77b884; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-yellow-intense-fg { color: #c8b362; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-yellow-intense-bg { background-color: #c8b362; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-blue-intense-fg { color: #75a6cf; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-blue-intense-bg { background-color: #75a6cf; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-magenta-intense-fg { color: #eb94b5; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-magenta-intense-bg { background-color: #eb94b5; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-cyan-intense-fg { color: #64c3bd; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-cyan-intense-bg { background-color: #64c3bd; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-white-intense-fg { color: #cfcec3; }
+body[data-jp-theme-light='false'] .jp-RenderedText pre .ansi-white-intense-bg { background-color: #cfcec3; }
+
+/* Cyclotron Light: over JupyterLab Light */
+body[data-jp-theme-light='true'] {
+  --jp-layout-color0: #f2f0e8;
+  --jp-layout-color1: #f2f0e8;
+  --jp-layout-color2: #e9e7df;
+  --jp-layout-color3: #cbc8bc;
+  --jp-layout-color4: #8a8478;
+  --jp-inverse-layout-color0: #2a2920;
+  --jp-inverse-layout-color1: #2a2920;
+  --jp-inverse-layout-color2: #4a4538;
+  --jp-inverse-layout-color3: #8a8478;
+  --jp-inverse-layout-color4: #8a8478;
+  --jp-border-color0: #cbc8bc;
+  --jp-border-color1: #d4d1c7;
+  --jp-border-color2: #d4d1c7;
+  --jp-border-color3: #e9e7df;
+  --jp-inverse-border-color: #8a8478;
+  --jp-ui-font-color0: #2a2920;
+  --jp-ui-font-color1: #2a2920;
+  --jp-ui-font-color2: #4a4538;
+  --jp-ui-font-color3: #8a8478;
+  --jp-ui-inverse-font-color0: #f2f0e8;
+  --jp-ui-inverse-font-color1: #f2f0e8;
+  --jp-ui-inverse-font-color2: #e9e7df;
+  --jp-ui-inverse-font-color3: #d4d1c7;
+  --jp-content-font-color0: #2a2920;
+  --jp-content-font-color1: #2a2920;
+  --jp-content-font-color2: #4a4538;
+  --jp-content-font-color3: #8a8478;
+  --jp-content-link-color: #188580;
+  --jp-content-link-visited-color: #6a558a;
+  --jp-content-link-hover-color: #b84820;
+  --jp-brand-color0: #b84820;
+  --jp-brand-color1: #b84820;
+  --jp-brand-color2: #d48d73;
+  --jp-brand-color3: #e5bfad;
+  --jp-brand-color4: #ecd7ca;
+  --jp-accent-color0: #188580;
+  --jp-accent-color1: #188580;
+  --jp-accent-color2: #7dafa8;
+  --jp-accent-color3: #b8cfc8;
+  --jp-warn-color0: #8a7520;
+  --jp-warn-color1: #8a7520;
+  --jp-warn-color2: #b2a575;
+  --jp-warn-color3: #d2caae;
+  --jp-error-color0: #b83a2e;
+  --jp-error-color1: #b83a2e;
+  --jp-error-color2: #d68778;
+  --jp-error-color3: #e6bbaf;
+  --jp-success-color0: #3a7a4a;
+  --jp-success-color1: #3a7a4a;
+  --jp-success-color2: #84a887;
+  --jp-success-color3: #baccb6;
+  --jp-info-color0: #3a6a90;
+  --jp-info-color1: #3a6a90;
+  --jp-info-color2: #829eb4;
+  --jp-info-color3: #b9c7ce;
+  --jp-cell-editor-background: #e9e7df;
+  --jp-cell-editor-border-color: #d4d1c7;
+  --jp-cell-editor-box-shadow: inset 0 0 2px #b84820;
+  --jp-cell-editor-active-background: #e9e7df;
+  --jp-cell-editor-active-border-color: #b84820;
+  --jp-cell-prompt-not-active-font-color: #8a8478;
+  --jp-cell-inprompt-font-color: #3a6a90;
+  --jp-cell-outprompt-font-color: #b84820;
+  --jp-notebook-select-background: #e9e7df;
+  --jp-notebook-multiselected-color: #b848202e;
+  --jp-rendermime-error-background: #fbe1dc;
+  --jp-rendermime-table-row-background: #e9e7df;
+  --jp-rendermime-table-row-hover-background: #cbc8bc;
+  --jp-toolbar-background: #f2f0e8;
+  --jp-toolbar-border-color: #d4d1c7;
+  --jp-toolbar-active-background: #e9e7df;
+  --jp-input-background: #e9e7df;
+  --jp-input-hover-background: #cbc8bc;
+  --jp-input-active-background: #f2f0e8;
+  --jp-input-border-color: #d4d1c7;
+  --jp-input-active-border-color: #b84820;
+  --jp-input-box-shadow: inset 0 0 2px #b84820;
+  --jp-input-active-box-shadow-color: #b848204d;
+  --jp-focus-outline-color: #b84820;
+  --jp-switch-color: #8a8478;
+  --jp-switch-true-position-color: #b84820;
+  --jp-scrollbar-background-color: #e9e7df;
+  --jp-accept-color-normal: #b84820;
+  --jp-accept-color-hover: #a24523;
+  --jp-accept-color-active: #8c4124;
+  --jp-accept-color-foreground: #f2f0e8;
+  --jp-accept-outline-color: #b84820;
+  --jp-warn-color-normal: #b83a2e;
+  --jp-warn-color-hover: #a23a2d;
+  --jp-warn-color-active: #8c392b;
+  --jp-warn-color-foreground: #f2f0e8;
+  --jp-warn-outline-color: #b83a2e;
+  --jp-reject-color-normal: #cbc8bc;
+  --jp-reject-color-hover: #b7b3a7;
+  --jp-reject-color-active: #a39f93;
+  --jp-reject-color-foreground: #2a2920;
+  --jp-reject-outline-color: #8a8478;
+  --jp-editor-selected-background: #cbc8bc;
+  --jp-editor-selected-focused-background: #cbc8bc;
+  --jp-editor-cursor-color: #b84820;
+  --jp-search-selected-match-background-color: #188580;
+  --jp-search-selected-match-color: #f2f0e8;
+  --jp-search-unselected-match-background-color: #8a7520;
+  --jp-search-unselected-match-color: #f2f0e8;
+  --jp-mirror-editor-keyword-color: #b84820;
+  --jp-mirror-editor-atom-color: #a07828;
+  --jp-mirror-editor-number-color: #a07828;
+  --jp-mirror-editor-def-color: #188580;
+  --jp-mirror-editor-variable-color: #2a2920;
+  --jp-mirror-editor-variable-2-color: #b84820;
+  --jp-mirror-editor-variable-3-color: #8a7520;
+  --jp-mirror-editor-punctuation-color: #4a4538;
+  --jp-mirror-editor-property-color: #2a2920;
+  --jp-mirror-editor-operator-color: #4a4538;
+  --jp-mirror-editor-comment-color: #8a8478;
+  --jp-mirror-editor-string-color: #3a7a4a;
+  --jp-mirror-editor-string-2-color: #3a7a4a;
+  --jp-mirror-editor-meta-color: #a85878;
+  --jp-mirror-editor-qualifier-color: #8a7520;
+  --jp-mirror-editor-builtin-color: #8a7520;
+  --jp-mirror-editor-bracket-color: #4a4538;
+  --jp-mirror-editor-tag-color: #b84820;
+  --jp-mirror-editor-attribute-color: #188580;
+  --jp-mirror-editor-header-color: #b84820;
+  --jp-mirror-editor-quote-color: #4a4538;
+  --jp-mirror-editor-link-color: #188580;
+  --jp-mirror-editor-error-color: #b83a2e;
+  --jp-mirror-editor-hr-color: #d4d1c7;
+  --jp-icon-contrast-color0: #6a558a;
+  --jp-icon-contrast-color1: #3a7a4a;
+  --jp-icon-contrast-color2: #a85878;
+  --jp-icon-contrast-color3: #3a6a90;
+  --jp-completer-type-background1: #3a6a90;
+  --jp-completer-type-background2: #b84820;
+  --jp-completer-type-background3: #3a7a4a;
+  --jp-completer-type-background4: #b83a2e;
+  --jp-completer-type-background5: #6a558a;
+  --jp-completer-type-background6: #a07828;
+  --jp-completer-type-background7: #a85878;
+  --jp-completer-type-background8: #8a8478;
+  --jp-completer-type-background9: #8a7520;
+  --jp-completer-type-background10: #188580;
+}
+
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-black-fg { color: #d4d1c7; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-black-bg { background-color: #d4d1c7; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-red-fg { color: #b83a2e; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-red-bg { background-color: #b83a2e; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-green-fg { color: #3a7a4a; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-green-bg { background-color: #3a7a4a; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-yellow-fg { color: #8a7520; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-yellow-bg { background-color: #8a7520; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-blue-fg { color: #3a6a90; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-blue-bg { background-color: #3a6a90; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-magenta-fg { color: #6a558a; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-magenta-bg { background-color: #6a558a; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-cyan-fg { color: #188580; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-cyan-bg { background-color: #188580; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-white-fg { color: #2a2920; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-white-bg { background-color: #2a2920; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-black-intense-fg { color: #4a4538; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-black-intense-bg { background-color: #4a4538; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-red-intense-fg { color: #b84820; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-red-intense-bg { background-color: #b84820; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-green-intense-fg { color: #3a7a4a; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-green-intense-bg { background-color: #3a7a4a; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-yellow-intense-fg { color: #8a7520; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-yellow-intense-bg { background-color: #8a7520; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-blue-intense-fg { color: #3a6a90; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-blue-intense-bg { background-color: #3a6a90; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-magenta-intense-fg { color: #a85878; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-magenta-intense-bg { background-color: #a85878; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-cyan-intense-fg { color: #188580; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-cyan-intense-bg { background-color: #188580; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-white-intense-fg { color: #2a2920; }
+body[data-jp-theme-light='true'] .jp-RenderedText pre .ansi-white-intense-bg { background-color: #2a2920; }

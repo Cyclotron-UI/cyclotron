@@ -1,0 +1,12 @@
+<script>
+  import posthog from 'posthog-js';
+
+  // Project tokens are public, client-side keys; safe to ship in the bundle.
+  if (import.meta.env.PROD) {
+    posthog.init('phc_yV6AiKpG5VJLwRmUbngKNYsirGxBFoCEdaEBiJQhDoyT', {
+      api_host: 'https://us.i.posthog.com',
+      defaults: '2025-05-24',
+      person_profiles: 'identified_only',
+    });
+  }
+</script>

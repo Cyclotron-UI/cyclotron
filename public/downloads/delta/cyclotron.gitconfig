@@ -1,0 +1,79 @@
+# Cyclotron for delta: one feature per variant.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+#
+# Needs the Cyclotron bat themes (syntax-theme names them). Include this file
+# from ~/.gitconfig and turn a feature on:
+#
+#   [include]
+#       path = ~/.config/delta/cyclotron.gitconfig
+#   [delta]
+#       features = cyclotron-dark
+#
+# map-styles gives moved lines (git diff --color-moved) the blue change tint.
+
+[delta "cyclotron-dark"]
+	dark = true
+	syntax-theme = cyclotron-dark
+	minus-style = syntax "#3a1c18"
+	minus-non-emph-style = syntax "#3a1c18"
+	minus-emph-style = syntax "#521b15"
+	minus-empty-line-marker-style = normal "#3a1c18"
+	plus-style = syntax "#122c19"
+	plus-non-emph-style = syntax "#122c19"
+	plus-emph-style = syntax "#013b17"
+	plus-empty-line-marker-style = normal "#122c19"
+	line-numbers-minus-style = "#fe7a6a"
+	line-numbers-plus-style = "#77b884"
+	line-numbers-zero-style = "#7c766a"
+	line-numbers-left-style = "#323028"
+	line-numbers-right-style = "#323028"
+	file-style = "#cfcec3" bold
+	file-decoration-style = "#fd8760" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-decoration-style = "#323028" box
+	hunk-header-file-style = "#75a6cf"
+	hunk-header-line-number-style = "#e0b669"
+	commit-style = raw
+	commit-decoration-style = "#fd8760" box
+	blame-palette = "#1a1813 #201f19"
+	merge-conflict-ours-diff-header-style = "#c8b362" bold
+	merge-conflict-theirs-diff-header-style = "#c8b362" bold
+	merge-conflict-ours-diff-header-decoration-style = "#323028" box
+	merge-conflict-theirs-diff-header-decoration-style = "#323028" box
+	map-styles = bold purple => syntax "#0e283b", bold blue => syntax "#003354", bold cyan => syntax "#0e283b", bold yellow => syntax "#003354"
+	whitespace-error-style = "#1a1813" "#fe7a6a"
+	zero-style = syntax
+
+[delta "cyclotron-light"]
+	light = true
+	syntax-theme = cyclotron-light
+	minus-style = syntax "#ffd6cf"
+	minus-non-emph-style = syntax "#ffd6cf"
+	minus-emph-style = syntax "#ffc6bc"
+	minus-empty-line-marker-style = normal "#ffd6cf"
+	plus-style = syntax "#c9ecce"
+	plus-non-emph-style = syntax "#c9ecce"
+	plus-emph-style = syntax "#a8e8b4"
+	plus-empty-line-marker-style = normal "#c9ecce"
+	line-numbers-minus-style = "#b83a2e"
+	line-numbers-plus-style = "#3a7a4a"
+	line-numbers-zero-style = "#8a8478"
+	line-numbers-left-style = "#d4d1c7"
+	line-numbers-right-style = "#d4d1c7"
+	file-style = "#2a2920" bold
+	file-decoration-style = "#b84820" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-decoration-style = "#d4d1c7" box
+	hunk-header-file-style = "#3a6a90"
+	hunk-header-line-number-style = "#a07828"
+	commit-style = raw
+	commit-decoration-style = "#b84820" box
+	blame-palette = "#f2f0e8 #e9e7df"
+	merge-conflict-ours-diff-header-style = "#8a7520" bold
+	merge-conflict-theirs-diff-header-style = "#8a7520" bold
+	merge-conflict-ours-diff-header-decoration-style = "#d4d1c7" box
+	merge-conflict-theirs-diff-header-decoration-style = "#d4d1c7" box
+	map-styles = bold purple => syntax "#c7e5ff", bold blue => syntax "#b1dbff", bold cyan => syntax "#c7e5ff", bold yellow => syntax "#b1dbff"
+	whitespace-error-style = "#f2f0e8" "#b83a2e"
+	zero-style = syntax

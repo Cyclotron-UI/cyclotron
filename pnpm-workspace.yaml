@@ -1,0 +1,15 @@
+# Supply-chain cooldown: only install package versions published at least
+# two weeks ago (the value is in minutes).
+minimumReleaseAge: 20160
+
+# tsrs is exempt: it is an experimental release we track closely.
+minimumReleaseAgeExclude:
+  - tsrs
+  - '@tsrs/*'
+
+# core-js (via posthog-js) only prints a postinstall banner.
+# sharp (used by the favicon generator) ships prebuilt binaries; its build
+# script only compiles from source as a fallback, so it does not need to run.
+allowBuilds:
+  core-js: false
+  sharp: false
