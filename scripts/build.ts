@@ -6,8 +6,8 @@
 // Each module in scripts/ports/ default-exports a Generator: a function from
 // the tokens to the files (or zip archives) it publishes. This script writes
 // them under public/downloads/, then src/data/palette.json (hexes) and
-// palette-oklch.json (the OKLCH source values) for the site, and
-// cyclotron-all.zip with everything. The outputs are committed, so the site
+// palette-oklch.json (the OKLCH source values) for the site, the README's
+// palette preview in public/images/, and cyclotron-all.zip with everything. The outputs are committed, so the site
 // builds without running this. Needs the `zip` command.
 
 import { execFileSync } from 'node:child_process';
@@ -16,6 +16,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ports } from '../src/data/ports.ts';
+import { paletteSvg } from './lib/palette-svg.ts';
 import { loadTokens, root, roles, variantNames, type Generator, type OutFile, type Output } from './lib/tokens.ts';
 
 const downloads = join(root, 'public', 'downloads');
@@ -78,6 +79,10 @@ for (const [file, colors] of [
   write(join(root, 'src/data', file), JSON.stringify(palette, null, 2) + '\n');
   console.log(`${'site'.padEnd(10)} src/data/${file}`);
 }
+
+// The palette preview the README shows.
+write(join(root, 'public/images/cyclotron-palettes.svg'), paletteSvg(tokens));
+console.log(`${'readme'.padEnd(10)} public/images/cyclotron-palettes.svg`);
 
 if (only.length === 0) {
   // Every download the site lists must come from a generator.

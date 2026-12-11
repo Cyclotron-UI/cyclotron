@@ -6,7 +6,7 @@ terminals, shells, and more.
 **[cyclotron.page](https://cyclotron.page)**: preview both variants, browse
 the palette, and get downloads and install commands for every port.
 
-![The Cyclotron Light and Dark palettes](public/images/cyclotron-palettes.png)
+![The Cyclotron Light and Dark palettes](public/images/cyclotron-palettes.svg)
 
 This repository holds the theme's color tokens, the generators that turn
 them into each port, the generated files, and the site.
@@ -23,8 +23,9 @@ them into each port, the generated files, and the site.
   color helpers are in `scripts/lib/tokens.ts`.
 - `scripts/build.ts` runs the generators into `public/downloads/`, copies the
   Tailwind port to `src/styles/`, writes `src/data/palette.json` (hexes) and
-  `palette-oklch.json` (the OKLCH source values) for the site, and builds
-  `cyclotron-all.zip`.
+  `palette-oklch.json` (the OKLCH source values) for the site, writes the
+  palette preview above to `public/images/cyclotron-palettes.svg` (from
+  `scripts/lib/palette-svg.ts`), and builds `cyclotron-all.zip`.
 - `src/data/ports.ts` describes every port for the site: published files,
   install commands, config snippet, and notes. To add a port, write a
   generator and an entry here.
