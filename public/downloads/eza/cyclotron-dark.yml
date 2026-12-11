@@ -1,0 +1,98 @@
+# Cyclotron Dark, for eza. Install as theme.yml.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+colourful: true
+
+filekinds:
+  normal: {foreground: "#cfcec3"}
+  directory: {foreground: "#64c3bd", is_bold: true}
+  symlink: {foreground: "#75a6cf"}
+  pipe: {foreground: "#c8b362"}
+  block_device: {foreground: "#e0b669", is_bold: true}
+  char_device: {foreground: "#e0b669", is_bold: true}
+  socket: {foreground: "#eb94b5", is_bold: true}
+  special: {foreground: "#a690c9"}
+  executable: {foreground: "#77b884", is_bold: true}
+  mount_point: {foreground: "#64c3bd", is_bold: true, is_underline: true}
+
+perms:
+  user_read: {foreground: "#c8b362"}
+  user_write: {foreground: "#fd8760"}
+  user_execute_file: {foreground: "#77b884", is_bold: true}
+  user_execute_other: {foreground: "#77b884"}
+  group_read: {foreground: "#c4beaf"}
+  group_write: {foreground: "#c4beaf"}
+  group_execute: {foreground: "#c4beaf"}
+  other_read: {foreground: "#7c766a"}
+  other_write: {foreground: "#7c766a"}
+  other_execute: {foreground: "#7c766a"}
+  special_user_file: {foreground: "#eb94b5"}
+  special_other: {foreground: "#eb94b5"}
+  attribute: {foreground: "#7c766a"}
+
+size:
+  major: {foreground: "#c4beaf"}
+  minor: {foreground: "#c4beaf"}
+  number_byte: {foreground: "#7c766a"}
+  number_kilo: {foreground: "#c4beaf"}
+  number_mega: {foreground: "#cfcec3"}
+  number_giga: {foreground: "#e0b669"}
+  number_huge: {foreground: "#fd8760", is_bold: true}
+  unit_byte: {foreground: "#7c766a"}
+  unit_kilo: {foreground: "#7c766a"}
+  unit_mega: {foreground: "#7c766a"}
+  unit_giga: {foreground: "#e0b669"}
+  unit_huge: {foreground: "#fd8760"}
+
+users:
+  user_you: {foreground: "#c8b362"}
+  user_root: {foreground: "#fe7a6a", is_bold: true}
+  user_other: {foreground: "#c4beaf"}
+  group_yours: {foreground: "#c8b362"}
+  group_other: {foreground: "#c4beaf"}
+  group_root: {foreground: "#fe7a6a"}
+
+links:
+  normal: {foreground: "#75a6cf"}
+  multi_link_file: {foreground: "#75a6cf", is_bold: true}
+
+git:
+  new: {foreground: "#77b884"}
+  modified: {foreground: "#75a6cf"}
+  deleted: {foreground: "#fe7a6a"}
+  renamed: {foreground: "#a690c9"}
+  typechange: {foreground: "#c8b362"}
+  ignored: {foreground: "#7c766a"}
+  conflicted: {foreground: "#fe7a6a", is_bold: true}
+
+git_repo:
+  branch_main: {foreground: "#c4beaf"}
+  branch_other: {foreground: "#fd8760"}
+  git_clean: {foreground: "#77b884"}
+  git_dirty: {foreground: "#75a6cf"}
+
+file_type:
+  image: {foreground: "#a690c9"}
+  video: {foreground: "#eb94b5"}
+  music: {foreground: "#64c3bd"}
+  lossless: {foreground: "#64c3bd", is_bold: true}
+  crypto: {foreground: "#e0b669"}
+  document: {foreground: "#77b884"}
+  compressed: {foreground: "#fe7a6a"}
+  temp: {foreground: "#7c766a"}
+  compiled: {foreground: "#c4beaf"}
+  build: {foreground: "#c8b362", is_bold: true, is_underline: true}
+  source: {foreground: "#c8b362"}
+
+punctuation: {foreground: "#c4beaf"}
+date: {foreground: "#75a6cf"}
+inode: {foreground: "#7c766a"}
+blocks: {foreground: "#7c766a"}
+header: {foreground: "#cfcec3", is_underline: true}
+octal: {foreground: "#a690c9"}
+flags: {foreground: "#eb94b5"}
+control_char: {foreground: "#fe7a6a"}
+symlink_path: {foreground: "#75a6cf"}
+broken_symlink: {foreground: "#fe7a6a"}
+broken_path_overlay: {is_underline: true}

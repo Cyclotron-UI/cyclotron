@@ -1,0 +1,379 @@
+{
+  "name": "Cyclotron Dark",
+  "author": "Generated from tokens/cyclotron.json",
+  "variables": {
+    "bg": "#1a1813",
+    "surface": "#201f19",
+    "highlight": "#3a382e",
+    "muted": "#7c766a",
+    "dim": "#c4beaf",
+    "fg": "#cfcec3",
+    "red": "#fe7a6a",
+    "amber": "#e0b669",
+    "yellow": "#c8b362",
+    "green": "#77b884",
+    "blue": "#75a6cf",
+    "teal": "#64c3bd",
+    "orange": "#fd8760",
+    "border": "#323028",
+    "purple": "#a690c9",
+    "pink": "#eb94b5",
+    "diag_error": "#2d1b18",
+    "diag_warn": "#25200f",
+    "diag_info": "#14222e",
+    "diag_hint": "#0d2524",
+    "diff_add": "#122c19",
+    "diff_change": "#0e283b",
+    "diff_delete": "#3a1c18"
+  },
+  "globals": {
+    "background": "var(bg)",
+    "foreground": "var(fg)",
+    "caret": "var(orange)",
+    "block_caret": "var(orange)",
+    "invisibles": "var(border)",
+    "line_highlight": "var(surface)",
+    "selection": "var(highlight)",
+    "selection_border": "var(highlight)",
+    "selection_foreground": "var(fg)",
+    "inactive_selection": "var(surface)",
+    "misspelling": "var(red)",
+    "shadow": "var(border)",
+    "accent": "var(orange)",
+    "gutter": "var(bg)",
+    "gutter_foreground": "var(muted)",
+    "gutter_foreground_highlight": "var(orange)",
+    "line_diff_width": "2",
+    "line_diff_added": "var(green)",
+    "line_diff_modified": "var(blue)",
+    "line_diff_deleted": "var(red)",
+    "find_highlight": "var(yellow)",
+    "find_highlight_foreground": "var(bg)",
+    "highlight": "var(teal)",
+    "rulers": "var(border)",
+    "guide": "var(border)",
+    "active_guide": "var(muted)",
+    "stack_guide": "var(border)",
+    "brackets_options": "underline",
+    "brackets_foreground": "var(orange)",
+    "bracket_contents_options": "underline",
+    "bracket_contents_foreground": "var(orange)",
+    "tags_options": "underline",
+    "tags_foreground": "var(orange)",
+    "popup_css": "html, body { background-color: #201f19; color: #cfcec3; } a { color: #64c3bd; } code { color: #77b884; }"
+  },
+  "rules": [
+    {
+      "name": "Comment",
+      "scope": "comment, punctuation.definition.comment",
+      "foreground": "var(muted)",
+      "font_style": "italic"
+    },
+    {
+      "name": "Delimiters",
+      "scope": "punctuation, meta.brace, meta.delimiter",
+      "foreground": "var(dim)"
+    },
+    {
+      "name": "Operators",
+      "scope": "keyword.operator",
+      "foreground": "var(dim)"
+    },
+    {
+      "name": "Variables",
+      "scope": "variable, variable.other",
+      "foreground": "var(fg)"
+    },
+    {
+      "name": "Parameters",
+      "scope": "variable.parameter",
+      "foreground": "var(dim)"
+    },
+    {
+      "name": "Builtin variables",
+      "scope": "variable.language",
+      "foreground": "var(pink)"
+    },
+    {
+      "name": "Members",
+      "scope": "variable.other.member, meta.object-literal.key, support.type.property-name",
+      "foreground": "var(fg)"
+    },
+    {
+      "name": "Constants",
+      "scope": "constant.numeric, constant.language, constant.other",
+      "foreground": "var(amber)"
+    },
+    {
+      "name": "Characters",
+      "scope": "constant.character",
+      "foreground": "var(green)"
+    },
+    {
+      "name": "Strings",
+      "scope": "string, string.quoted, punctuation.definition.string",
+      "foreground": "var(green)"
+    },
+    {
+      "name": "Regexps",
+      "scope": "string.regexp",
+      "foreground": "var(pink)"
+    },
+    {
+      "name": "Escapes",
+      "scope": "constant.character.escape, constant.other.placeholder",
+      "foreground": "var(amber)"
+    },
+    {
+      "name": "Links",
+      "scope": "string.other.link, markup.underline.link",
+      "foreground": "var(teal)",
+      "font_style": "underline"
+    },
+    {
+      "name": "Types and classes",
+      "scope": "entity.name.class, entity.name.type, entity.other.inherited-class, support.class, support.type",
+      "foreground": "var(yellow)"
+    },
+    {
+      "name": "Builtin types",
+      "scope": "storage.type.primitive, support.type.builtin",
+      "foreground": "var(yellow)",
+      "font_style": "italic"
+    },
+    {
+      "name": "Functions",
+      "scope": "entity.name.function, meta.function-call, variable.function, support.function, keyword.other.special-method",
+      "foreground": "var(teal)"
+    },
+    {
+      "name": "Keywords",
+      "scope": "keyword, storage, storage.type",
+      "foreground": "var(orange)"
+    },
+    {
+      "name": "Storage modifiers",
+      "scope": "storage.modifier",
+      "foreground": "var(purple)"
+    },
+    {
+      "name": "Lua local",
+      "scope": "storage.modifier.lua",
+      "foreground": "var(orange)"
+    },
+    {
+      "name": "Exceptions",
+      "scope": "keyword.control.exception, keyword.control.trycatch",
+      "foreground": "var(red)"
+    },
+    {
+      "name": "Preprocessor",
+      "scope": "meta.preprocessor, keyword.control.import, keyword.other.import, entity.name.function.preprocessor, entity.name.function.macro, support.function.macro",
+      "foreground": "var(pink)"
+    },
+    {
+      "name": "Attributes",
+      "scope": "meta.attribute, meta.annotation, storage.type.annotation, entity.name.function.decorator",
+      "foreground": "var(pink)"
+    },
+    {
+      "name": "Namespaces",
+      "scope": "entity.name.namespace, entity.name.module, support.module",
+      "foreground": "var(blue)"
+    },
+    {
+      "name": "Tags",
+      "scope": "entity.name.tag",
+      "foreground": "var(orange)"
+    },
+    {
+      "name": "Tag delimiters",
+      "scope": "punctuation.definition.tag",
+      "foreground": "var(muted)"
+    },
+    {
+      "name": "Tag attributes",
+      "scope": "entity.other.attribute-name",
+      "foreground": "var(teal)"
+    },
+    {
+      "name": "Library constants",
+      "scope": "support.constant, constant.other.symbol",
+      "foreground": "var(amber)"
+    },
+    {
+      "name": "Special",
+      "scope": "keyword.other.unit, support.other",
+      "foreground": "var(amber)"
+    },
+    {
+      "name": "Invalid",
+      "scope": "invalid, invalid.illegal",
+      "foreground": "var(bg)",
+      "background": "var(red)"
+    },
+    {
+      "name": "Deprecated",
+      "scope": "invalid.deprecated",
+      "foreground": "var(muted)",
+      "font_style": "strikethrough"
+    },
+    {
+      "name": "Diff header",
+      "scope": "meta.diff, meta.diff.header",
+      "foreground": "var(blue)"
+    },
+    {
+      "name": "Diff file names",
+      "scope": "meta.diff.header.from-file",
+      "foreground": "var(red)"
+    },
+    {
+      "name": "Diff file names (new)",
+      "scope": "meta.diff.header.to-file",
+      "foreground": "var(green)"
+    },
+    {
+      "name": "Diff range",
+      "scope": "meta.diff.range",
+      "foreground": "var(purple)"
+    },
+    {
+      "name": "Diff inserted",
+      "scope": "markup.inserted",
+      "foreground": "var(green)"
+    },
+    {
+      "name": "Diff deleted",
+      "scope": "markup.deleted",
+      "foreground": "var(red)"
+    },
+    {
+      "name": "Diff changed",
+      "scope": "markup.changed",
+      "foreground": "var(blue)"
+    },
+    {
+      "name": "Diff inserted lines",
+      "scope": "markup.inserted.diff",
+      "foreground": "var(green)",
+      "background": "var(diff_add)"
+    },
+    {
+      "name": "Diff deleted lines",
+      "scope": "markup.deleted.diff",
+      "foreground": "var(red)",
+      "background": "var(diff_delete)"
+    },
+    {
+      "name": "Markup heading",
+      "scope": "markup.heading, markup.heading entity.name",
+      "foreground": "var(orange)",
+      "font_style": "bold"
+    },
+    {
+      "name": "Markup bold",
+      "scope": "markup.bold",
+      "font_style": "bold"
+    },
+    {
+      "name": "Markup italic",
+      "scope": "markup.italic",
+      "font_style": "italic"
+    },
+    {
+      "name": "Markup underline",
+      "scope": "markup.underline",
+      "font_style": "underline"
+    },
+    {
+      "name": "Markup list",
+      "scope": "markup.list punctuation.definition.list_item, punctuation.definition.list.begin",
+      "foreground": "var(orange)"
+    },
+    {
+      "name": "Markup quote",
+      "scope": "markup.quote",
+      "foreground": "var(muted)",
+      "font_style": "italic"
+    },
+    {
+      "name": "Markup raw",
+      "scope": "markup.raw",
+      "foreground": "var(green)"
+    },
+    {
+      "name": "Region red",
+      "scope": "region.redish",
+      "foreground": "var(red)",
+      "background": "var(diag_error)"
+    },
+    {
+      "name": "Region orange",
+      "scope": "region.orangish",
+      "foreground": "var(orange)",
+      "background": "var(diag_error)"
+    },
+    {
+      "name": "Region yellow",
+      "scope": "region.yellowish",
+      "foreground": "var(yellow)",
+      "background": "var(diag_warn)"
+    },
+    {
+      "name": "Region green",
+      "scope": "region.greenish",
+      "foreground": "var(green)",
+      "background": "var(diff_add)"
+    },
+    {
+      "name": "Region cyan",
+      "scope": "region.cyanish",
+      "foreground": "var(teal)",
+      "background": "var(diag_hint)"
+    },
+    {
+      "name": "Region blue",
+      "scope": "region.bluish",
+      "foreground": "var(blue)",
+      "background": "var(diag_info)"
+    },
+    {
+      "name": "Region purple",
+      "scope": "region.purplish",
+      "foreground": "var(purple)",
+      "background": "var(surface)"
+    },
+    {
+      "name": "Region pink",
+      "scope": "region.pinkish",
+      "foreground": "var(pink)",
+      "background": "var(surface)"
+    },
+    {
+      "name": "Diagnostics error",
+      "scope": "markup.error",
+      "foreground": "var(red)"
+    },
+    {
+      "name": "Diagnostics warning",
+      "scope": "markup.warning",
+      "foreground": "var(yellow)"
+    },
+    {
+      "name": "Diagnostics info",
+      "scope": "markup.info",
+      "foreground": "var(blue)"
+    },
+    {
+      "name": "Diagnostics hint",
+      "scope": "markup.info.hint",
+      "foreground": "var(teal)"
+    },
+    {
+      "name": "Diagnostics unnecessary",
+      "scope": "markup.unnecessary",
+      "foreground": "var(muted)"
+    }
+  ]
+}

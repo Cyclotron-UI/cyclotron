@@ -1,0 +1,19 @@
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+#
+# Load with:  dconf load /org/gnome/terminal/legacy/profiles:/ < cyclotron-dark.dconf
+
+[:c1c10770-d4a0-4c0a-8c1c-10770000d4a0]
+visible-name='Cyclotron Dark'
+use-theme-colors=false
+foreground-color='#cfcec3'
+background-color='#1a1813'
+palette=['#323028', '#fe7a6a', '#77b884', '#c8b362', '#75a6cf', '#a690c9', '#64c3bd', '#cfcec3', '#c4beaf', '#fd8760', '#77b884', '#c8b362', '#75a6cf', '#eb94b5', '#64c3bd', '#cfcec3']
+bold-color-same-as-fg=true
+bold-is-bright=false
+cursor-colors-set=true
+cursor-background-color='#fd8760'
+cursor-foreground-color='#1a1813'
+highlight-colors-set=true
+highlight-background-color='#3a382e'
+highlight-foreground-color='#cfcec3'

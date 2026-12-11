@@ -1,0 +1,65 @@
+/* Cyclotron Dark for GTK 3 (adw-gtk3).
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Color overrides only: they apply whatever the system style is, so use the
+ * variant that matches it. Load from gtk.css with:  @import url("cyclotron.css");
+ */
+
+@define-color accent_color #fd8760;
+@define-color accent_bg_color #fd8760;
+@define-color accent_fg_color #1a1813;
+@define-color destructive_color #fe7a6a;
+@define-color destructive_bg_color #fe7a6a;
+@define-color destructive_fg_color #1a1813;
+@define-color success_color #77b884;
+@define-color success_bg_color #77b884;
+@define-color success_fg_color #1a1813;
+@define-color warning_color #c8b362;
+@define-color warning_bg_color #c8b362;
+@define-color warning_fg_color #1a1813;
+@define-color error_color #fe7a6a;
+@define-color error_bg_color #fe7a6a;
+@define-color error_fg_color #1a1813;
+@define-color window_bg_color #201f19;
+@define-color window_fg_color #cfcec3;
+@define-color view_bg_color #1a1813;
+@define-color view_fg_color #cfcec3;
+@define-color headerbar_bg_color #201f19;
+@define-color headerbar_fg_color #cfcec3;
+@define-color headerbar_border_color #323028;
+@define-color headerbar_backdrop_color #1a1813;
+@define-color headerbar_shade_color #0000005c;
+@define-color headerbar_darker_shade_color #000000e6;
+@define-color sidebar_bg_color #201f19;
+@define-color sidebar_fg_color #cfcec3;
+@define-color sidebar_backdrop_color #1a1813;
+@define-color sidebar_border_color #323028;
+@define-color sidebar_shade_color #0000005c;
+@define-color secondary_sidebar_bg_color #201f19;
+@define-color secondary_sidebar_fg_color #cfcec3;
+@define-color secondary_sidebar_backdrop_color #1a1813;
+@define-color secondary_sidebar_border_color #323028;
+@define-color secondary_sidebar_shade_color #0000005c;
+@define-color card_bg_color #292720;
+@define-color card_fg_color #cfcec3;
+@define-color card_shade_color #0000005c;
+@define-color thumbnail_bg_color #292720;
+@define-color thumbnail_fg_color #cfcec3;
+@define-color dialog_bg_color #2d2b23;
+@define-color dialog_fg_color #cfcec3;
+@define-color popover_bg_color #2d2b23;
+@define-color popover_fg_color #cfcec3;
+@define-color popover_shade_color #0000005c;
+@define-color shade_color #0000005c;
+@define-color scrollbar_outline_color #00000080;
+
+/* The Adwaita GTK 3 names, for themes that read them */
+@define-color theme_bg_color #201f19;
+@define-color theme_fg_color #cfcec3;
+@define-color theme_base_color #1a1813;
+@define-color theme_text_color #cfcec3;
+@define-color theme_selected_bg_color #fd8760;
+@define-color theme_selected_fg_color #1a1813;
+@define-color insensitive_fg_color #7c766a;
+@define-color borders #323028;

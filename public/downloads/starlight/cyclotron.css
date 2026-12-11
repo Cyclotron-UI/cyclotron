@@ -1,0 +1,38 @@
+/* Cyclotron for Starlight: the accent and gray scales.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Add to customCss in astro.config.mjs. Starlight switches between the two
+ * blocks with its theme picker and the system appearance.
+ */
+
+/* Dark */
+:root {
+  --sl-color-accent-low: #4c3225;
+  --sl-color-accent: #fd8760;
+  --sl-color-accent-high: #e8b098;
+  --sl-color-white: #e0dfd5;
+  --sl-color-gray-1: #cfcec3;
+  --sl-color-gray-2: #c4beaf;
+  --sl-color-gray-3: #7c766a;
+  --sl-color-gray-4: #5a564b;
+  --sl-color-gray-5: #3a382e;
+  --sl-color-gray-6: #201f19;
+  --sl-color-black: #1a1813;
+}
+
+/* Light */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e8c7b7;
+  --sl-color-accent: #b84820;
+  --sl-color-accent-high: #683a24;
+  --sl-color-white: #222019;
+  --sl-color-gray-1: #2a2920;
+  --sl-color-gray-2: #4a4538;
+  --sl-color-gray-3: #8a8478;
+  --sl-color-gray-4: #aaa599;
+  --sl-color-gray-5: #cbc8bc;
+  --sl-color-gray-6: #e9e7df;
+  --sl-color-gray-7: #edebe3;
+  --sl-color-black: #f2f0e8;
+}

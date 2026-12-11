@@ -1,0 +1,130 @@
+/* Cyclotron Dark for rofi.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * In ~/.config/rofi/config.rasi:  @theme "cyclotron-dark"
+ */
+
+* {
+    cyclotron-bg:        #1a1813;
+    cyclotron-surface:   #201f19;
+    cyclotron-highlight: #3a382e;
+    cyclotron-border:    #323028;
+    cyclotron-muted:     #7c766a;
+    cyclotron-fg:        #cfcec3;
+    cyclotron-accent:    #fd8760;
+    cyclotron-active:    #64c3bd;
+    cyclotron-urgent:    #fe7a6a;
+
+    background-color: transparent;
+    text-color:       @cyclotron-fg;
+}
+
+window {
+    width:            40%;
+    background-color: @cyclotron-bg;
+    border:           2px;
+    border-color:     @cyclotron-accent;
+    border-radius:    8px;
+}
+
+mainbox {
+    padding: 12px;
+    spacing: 8px;
+}
+
+inputbar {
+    children:         [ prompt, entry, num-filtered-rows, textbox-num-sep, num-rows ];
+    spacing:          8px;
+    padding:          8px 12px;
+    background-color: @cyclotron-surface;
+    border-radius:    6px;
+}
+
+prompt {
+    text-color: @cyclotron-accent;
+}
+
+entry {
+    placeholder:       "Search";
+    placeholder-color: @cyclotron-muted;
+    cursor:            text;
+}
+
+num-filtered-rows, textbox-num-sep, num-rows {
+    text-color: @cyclotron-muted;
+}
+
+message {
+    padding:          8px 12px;
+    background-color: @cyclotron-surface;
+    border-radius:    6px;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    spacing:      2px;
+    fixed-height: true;
+    scrollbar:    true;
+}
+
+scrollbar {
+    handle-width:     4px;
+    handle-color:     @cyclotron-highlight;
+    background-color: transparent;
+}
+
+element {
+    padding:       6px 12px;
+    spacing:       8px;
+    border-radius: 6px;
+}
+
+element normal.normal, element alternate.normal {
+    text-color: @cyclotron-fg;
+}
+element normal.active, element alternate.active {
+    text-color: @cyclotron-active;
+}
+element normal.urgent, element alternate.urgent {
+    text-color: @cyclotron-urgent;
+}
+element selected.normal {
+    background-color: @cyclotron-highlight;
+    text-color:       @cyclotron-accent;
+}
+element selected.active {
+    background-color: @cyclotron-highlight;
+    text-color:       @cyclotron-active;
+}
+element selected.urgent {
+    background-color: @cyclotron-urgent;
+    text-color:       @cyclotron-bg;
+}
+
+element-icon {
+    size:       1.2em;
+    text-color: inherit;
+}
+
+element-text {
+    text-color:     inherit;
+    vertical-align: 0.5;
+    highlight:      bold #fd8760;
+}
+
+mode-switcher {
+    spacing: 4px;
+}
+
+button {
+    padding:          6px;
+    border-radius:    6px;
+    background-color: @cyclotron-surface;
+    text-color:       @cyclotron-muted;
+}
+button selected {
+    background-color: @cyclotron-highlight;
+    text-color:       @cyclotron-accent;
+}

@@ -1,0 +1,103 @@
+/* Cyclotron (light and dark) for Prism.js.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Keywords orange, functions teal, strings green, numbers and constants
+ * amber, types yellow, modules blue, preprocessor pink, punctuation and
+ * operators dim, comments muted.
+ *
+ * Follows the system appearance. To follow your page's color-scheme instead,
+ * add:  pre[class*="language-"], code[class*="language-"] { color-scheme: inherit; }
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color-scheme: light dark;
+  color: light-dark(#2a2920, #cfcec3);
+  background: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1em;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.6;
+  tab-size: 4;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1em;
+  margin: 0.5em 0;
+  overflow: auto;
+  border-radius: 0.375em;
+  background: light-dark(#f2f0e8, #1a1813);
+  border: 1px solid light-dark(#d4d1c7, #323028);
+}
+
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+  background: light-dark(#e9e7df, #201f19);
+  white-space: normal;
+}
+
+code[class*="language-"] ::selection,
+code[class*="language-"]::selection,
+pre[class*="language-"] ::selection,
+pre[class*="language-"]::selection {
+  background: light-dark(#cbc8bc, #3a382e);
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata { color: light-dark(#8a8478, #7c766a); font-style: italic; }
+
+.token.punctuation,
+.token.operator { color: light-dark(#4a4538, #c4beaf); }
+
+.token.keyword,
+.token.atrule,
+.token.selector,
+.token.important { color: light-dark(#b84820, #fd8760); }
+
+.token.function,
+.token.tag,
+.token.url { color: light-dark(#188580, #64c3bd); }
+
+.token.class-name,
+.token.attr-name { color: light-dark(#8a7520, #c8b362); }
+
+.token.builtin,
+.token.namespace { color: light-dark(#3a6a90, #75a6cf); }
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.inserted { color: light-dark(#3a7a4a, #77b884); }
+
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol,
+.token.entity { color: light-dark(#a07828, #e0b669); }
+
+.token.directive,
+.token.macro,
+.token.annotation,
+.token.decorator { color: light-dark(#a85878, #eb94b5); }
+
+.token.property,
+.token.variable,
+.token.parameter { color: light-dark(#2a2920, #cfcec3); }
+
+.token.deleted { color: light-dark(#b83a2e, #fe7a6a); }
+
+.token.important,
+.token.bold { font-weight: bold; }
+.token.italic { font-style: italic; }
+.token.url { text-decoration: underline; }
+.token.entity { cursor: help; }

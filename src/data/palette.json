@@ -1,0 +1,38 @@
+{
+  "dark": {
+    "bg": "#1a1813",
+    "surface": "#201f19",
+    "highlight": "#3a382e",
+    "border": "#323028",
+    "muted": "#7c766a",
+    "dim": "#c4beaf",
+    "fg": "#cfcec3",
+    "red": "#fe7a6a",
+    "orange": "#fd8760",
+    "amber": "#e0b669",
+    "yellow": "#c8b362",
+    "green": "#77b884",
+    "teal": "#64c3bd",
+    "blue": "#75a6cf",
+    "purple": "#a690c9",
+    "pink": "#eb94b5"
+  },
+  "light": {
+    "bg": "#f2f0e8",
+    "surface": "#e9e7df",
+    "highlight": "#cbc8bc",
+    "border": "#d4d1c7",
+    "muted": "#8a8478",
+    "dim": "#4a4538",
+    "fg": "#2a2920",
+    "red": "#b83a2e",
+    "orange": "#b84820",
+    "amber": "#a07828",
+    "yellow": "#8a7520",
+    "green": "#3a7a4a",
+    "teal": "#188580",
+    "blue": "#3a6a90",
+    "purple": "#6a558a",
+    "pink": "#a85878"
+  }
+}

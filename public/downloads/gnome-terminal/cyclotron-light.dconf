@@ -1,0 +1,19 @@
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+#
+# Load with:  dconf load /org/gnome/terminal/legacy/profiles:/ < cyclotron-light.dconf
+
+[:c1c10770-11e1-4c0a-8c1c-1077000011e1]
+visible-name='Cyclotron Light'
+use-theme-colors=false
+foreground-color='#2a2920'
+background-color='#f2f0e8'
+palette=['#d4d1c7', '#b83a2e', '#3a7a4a', '#8a7520', '#3a6a90', '#6a558a', '#188580', '#2a2920', '#4a4538', '#b84820', '#3a7a4a', '#8a7520', '#3a6a90', '#a85878', '#188580', '#2a2920']
+bold-color-same-as-fg=true
+bold-is-bright=false
+cursor-colors-set=true
+cursor-background-color='#b84820'
+cursor-foreground-color='#f2f0e8'
+highlight-colors-set=true
+highlight-background-color='#cbc8bc'
+highlight-foreground-color='#2a2920'

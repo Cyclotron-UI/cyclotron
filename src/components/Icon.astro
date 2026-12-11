@@ -1,0 +1,30 @@
+---
+// Inline Phosphor icon (https://phosphoricons.com), rendered at build time
+// from @phosphor-icons/core. Icons fill with currentColor and are sized by
+// the `class` prop (or the surrounding CSS).
+import type { HTMLAttributes } from 'astro/types';
+
+type Weight = 'thin' | 'light' | 'regular' | 'bold' | 'fill' | 'duotone';
+
+interface Props extends HTMLAttributes<'svg'> {
+  name: string;
+  weight?: Weight;
+  label?: string;
+}
+
+const icons = import.meta.glob<string>('/node_modules/@phosphor-icons/core/assets/*/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const { name, weight = 'regular', label, ...attrs } = Astro.props;
+const file = weight === 'regular' ? name : `${name}-${weight}`;
+const svg = icons[`/node_modules/@phosphor-icons/core/assets/${weight}/${file}.svg`];
+if (!svg) throw new Error(`Unknown Phosphor icon: ${name} (${weight})`);
+
+const [, viewBox = '0 0 256 256', body = ''] = svg.match(/viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>/) ?? [];
+const a11y: HTMLAttributes<'svg'> = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' };
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} fill="currentColor" {...a11y} {...attrs} set:html={body} />

@@ -1,0 +1,100 @@
+/* Cyclotron Light for Prism.js.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Keywords orange, functions teal, strings green, numbers and constants
+ * amber, types yellow, modules blue, preprocessor pink, punctuation and
+ * operators dim, comments muted.
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color-scheme: light;
+  color: #2a2920;
+  background: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1em;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.6;
+  tab-size: 4;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1em;
+  margin: 0.5em 0;
+  overflow: auto;
+  border-radius: 0.375em;
+  background: #f2f0e8;
+  border: 1px solid #d4d1c7;
+}
+
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+  background: #e9e7df;
+  white-space: normal;
+}
+
+code[class*="language-"] ::selection,
+code[class*="language-"]::selection,
+pre[class*="language-"] ::selection,
+pre[class*="language-"]::selection {
+  background: #cbc8bc;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata { color: #8a8478; font-style: italic; }
+
+.token.punctuation,
+.token.operator { color: #4a4538; }
+
+.token.keyword,
+.token.atrule,
+.token.selector,
+.token.important { color: #b84820; }
+
+.token.function,
+.token.tag,
+.token.url { color: #188580; }
+
+.token.class-name,
+.token.attr-name { color: #8a7520; }
+
+.token.builtin,
+.token.namespace { color: #3a6a90; }
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.inserted { color: #3a7a4a; }
+
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol,
+.token.entity { color: #a07828; }
+
+.token.directive,
+.token.macro,
+.token.annotation,
+.token.decorator { color: #a85878; }
+
+.token.property,
+.token.variable,
+.token.parameter { color: #2a2920; }
+
+.token.deleted { color: #b83a2e; }
+
+.token.important,
+.token.bold { font-weight: bold; }
+.token.italic { font-style: italic; }
+.token.url { text-decoration: underline; }
+.token.entity { cursor: help; }

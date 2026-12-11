@@ -1,0 +1,150 @@
+# Cyclotron Dark, for Helix.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+"attribute"                 = "preproc"
+"type"                      = "type"
+"type.builtin"              = { fg = "type", modifiers = ["italic"] }
+"type.enum.variant"         = "constant"
+"constructor"               = "type"
+"constant"                  = "constant"
+"constant.builtin"          = "constant"
+"constant.character"        = "green"
+"constant.character.escape" = "constant"
+"constant.numeric"          = "constant"
+"string"                    = "string"
+"string.regexp"             = "pink"
+"string.special"            = "constant"
+"string.special.symbol"     = "constant"
+"string.special.url"        = { fg = "teal", modifiers = ["underlined"] }
+"comment"                   = { fg = "comment", modifiers = ["italic"] }
+"variable"                  = "fg"
+"variable.builtin"          = "pink"
+"variable.parameter"        = "dim"
+"variable.other.member"     = "fg"
+"label"                     = "preproc"
+"punctuation"               = "punct"
+"punctuation.special"       = "keyword"
+"keyword"                   = "keyword"
+"keyword.control.exception" = "red"
+"keyword.control.import"    = "preproc"
+"keyword.directive"         = "preproc"
+"keyword.storage.modifier"  = "storage"
+"operator"                  = "punct"
+"function"                  = "func"
+"function.builtin"          = "func"
+"function.macro"            = "preproc"
+"tag"                       = "orange"
+"tag.attribute"             = "teal"
+"namespace"                 = "module"
+"special"                   = "amber"
+"markup.heading"            = { fg = "orange", modifiers = ["bold"] }
+"markup.heading.marker"     = "muted"
+"markup.list"               = "orange"
+"markup.bold"               = { modifiers = ["bold"] }
+"markup.italic"             = { modifiers = ["italic"] }
+"markup.strikethrough"      = { modifiers = ["crossed_out"] }
+"markup.link.url"           = { fg = "teal", modifiers = ["underlined"] }
+"markup.link.text"          = "teal"
+"markup.link.label"         = "blue"
+"markup.quote"              = { fg = "muted", modifiers = ["italic"] }
+"markup.raw"                = "green"
+"diff.plus"                 = "added"
+"diff.minus"                = "removed"
+"diff.delta"                = "changed"
+"diff.delta.moved"          = "purple"
+"ui.background"             = { fg = "fg", bg = "bg" }
+"ui.background.separator"   = "border"
+"ui.text"                   = "fg"
+"ui.text.focus"             = { fg = "fg", bg = "highlight", modifiers = ["bold"] }
+"ui.text.inactive"          = "muted"
+"ui.text.info"              = "dim"
+"ui.text.directory"         = "teal"
+"ui.cursor"                 = { fg = "bg", bg = "dim" }
+"ui.cursor.primary"         = { fg = "bg", bg = "accent" }
+"ui.cursor.primary.insert"  = { fg = "bg", bg = "accent" }
+"ui.cursor.primary.select"  = { fg = "bg", bg = "purple" }
+"ui.cursor.select"          = { fg = "bg", bg = "purple" }
+"ui.cursor.match"           = { bg = "highlight", modifiers = ["bold"] }
+"ui.cursorline.primary"     = { bg = "surface" }
+"ui.selection"              = { bg = "highlight" }
+"ui.selection.primary"      = { bg = "highlight" }
+"ui.highlight"              = { bg = "highlight" }
+"ui.gutter"                 = { bg = "bg" }
+"ui.linenr"                 = "muted"
+"ui.linenr.selected"        = { fg = "accent", modifiers = ["bold"] }
+"ui.virtual.ruler"          = { bg = "surface" }
+"ui.virtual.whitespace"     = "border"
+"ui.virtual.indent-guide"   = "border"
+"ui.virtual.inlay-hint"     = { fg = "muted", bg = "surface" }
+"ui.virtual.wrap"           = "border"
+"ui.virtual.jump-label"     = { fg = "accent", modifiers = ["bold"] }
+"ui.statusline"             = { fg = "fg", bg = "surface" }
+"ui.statusline.inactive"    = { fg = "muted", bg = "surface" }
+"ui.statusline.normal"      = { fg = "bg", bg = "fg", modifiers = ["bold"] }
+"ui.statusline.insert"      = { fg = "bg", bg = "accent", modifiers = ["bold"] }
+"ui.statusline.select"      = { fg = "bg", bg = "green", modifiers = ["bold"] }
+"ui.statusline.separator"   = "border"
+"ui.bufferline"             = { fg = "muted", bg = "surface" }
+"ui.bufferline.active"      = { fg = "fg", bg = "bg", modifiers = ["bold"] }
+"ui.bufferline.background"  = { bg = "surface" }
+"ui.popup"                  = { fg = "fg", bg = "surface" }
+"ui.window"                 = "border"
+"ui.help"                   = { fg = "fg", bg = "surface" }
+"ui.menu"                   = { fg = "fg", bg = "surface" }
+"ui.menu.selected"          = { fg = "fg", bg = "highlight", modifiers = ["bold"] }
+"ui.menu.scroll"            = { fg = "muted", bg = "surface" }
+"ui.picker.header"          = { fg = "dim", modifiers = ["bold"] }
+"error"                     = "error"
+"warning"                   = "warning"
+"info"                      = "info"
+"hint"                      = "hint"
+"diagnostic.error"          = { bg = "diag_error", underline = { color = "error", style = "curl" } }
+"diagnostic.warning"        = { bg = "diag_warn", underline = { color = "warning", style = "curl" } }
+"diagnostic.info"           = { underline = { color = "info", style = "curl" } }
+"diagnostic.hint"           = { underline = { color = "hint", style = "curl" } }
+"diagnostic.unnecessary"    = { modifiers = ["dim"] }
+"diagnostic.deprecated"     = { modifiers = ["crossed_out"] }
+
+[palette]
+bg          = "#1a1813"
+surface     = "#201f19"
+highlight   = "#3a382e"
+border      = "#323028"
+muted       = "#7c766a"
+dim         = "#c4beaf"
+fg          = "#cfcec3"
+red         = "#fe7a6a"
+orange      = "#fd8760"
+amber       = "#e0b669"
+yellow      = "#c8b362"
+green       = "#77b884"
+teal        = "#64c3bd"
+blue        = "#75a6cf"
+purple      = "#a690c9"
+pink        = "#eb94b5"
+diag_error  = "#2d1b18"
+diag_warn   = "#25200f"
+diag_info   = "#14222e"
+diag_hint   = "#0d2524"
+diff_add    = "#122c19"
+diff_change = "#0e283b"
+diff_delete = "#3a1c18"
+accent      = "#fd8760"
+added       = "#77b884"
+changed     = "#75a6cf"
+comment     = "#7c766a"
+constant    = "#e0b669"
+error       = "#fe7a6a"
+func        = "#64c3bd"
+hint        = "#64c3bd"
+info        = "#75a6cf"
+keyword     = "#fd8760"
+module      = "#75a6cf"
+preproc     = "#eb94b5"
+punct       = "#c4beaf"
+removed     = "#fe7a6a"
+storage     = "#a690c9"
+string      = "#77b884"
+type        = "#c8b362"
+warning     = "#c8b362"

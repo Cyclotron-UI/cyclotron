@@ -1,0 +1,52 @@
+# Cyclotron Dark, for WezTerm.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+[colors]
+foreground = "#cfcec3"
+background = "#1a1813"
+
+cursor_bg = "#fd8760"
+cursor_fg = "#1a1813"
+cursor_border = "#fd8760"
+compose_cursor = "#e0b669"
+
+selection_fg = "#cfcec3"
+selection_bg = "#3a382e"
+
+scrollbar_thumb = "#3a382e"
+split = "#323028"
+visual_bell = "#201f19"
+
+# border, red, green, yellow, blue, purple, teal, fg
+ansi = ["#323028", "#fe7a6a", "#77b884", "#c8b362", "#75a6cf", "#a690c9", "#64c3bd", "#cfcec3"]
+# dim, orange, green, yellow, blue, pink, teal, fg
+brights = ["#c4beaf", "#fd8760", "#77b884", "#c8b362", "#75a6cf", "#eb94b5", "#64c3bd", "#cfcec3"]
+
+[colors.tab_bar]
+background = "#201f19"
+inactive_tab_edge = "#323028"
+
+[colors.tab_bar.active_tab]
+bg_color = "#1a1813"
+fg_color = "#cfcec3"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#201f19"
+fg_color = "#7c766a"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#3a382e"
+fg_color = "#cfcec3"
+
+[colors.tab_bar.new_tab]
+bg_color = "#201f19"
+fg_color = "#7c766a"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#3a382e"
+fg_color = "#cfcec3"
+
+[metadata]
+name = "Cyclotron Dark"
+author = "Generated from tokens/cyclotron.json"

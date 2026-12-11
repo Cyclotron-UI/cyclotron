@@ -1,0 +1,97 @@
+/* Cyclotron Dark for highlight.js.
+ * Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+ * tokens and regenerate rather than editing this file.
+ *
+ * Keywords orange, functions teal, strings green, numbers and constants
+ * amber, types yellow, modules blue, preprocessor pink, punctuation and
+ * operators dim, comments muted. Needs highlight.js 11 for the scope
+ * sub-classes (title.function_, title.class_ and so on).
+ */
+
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+code.hljs {
+  padding: 3px 5px;
+}
+
+.hljs {
+  color-scheme: dark;
+  color: #cfcec3;
+  background: #1a1813;
+}
+
+.hljs::selection,
+.hljs ::selection {
+  background: #3a382e;
+}
+
+.hljs-comment { color: #7c766a; font-style: italic; }
+.hljs-doctag { color: #a690c9; }
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-variable.language_ { color: #fd8760; }
+
+.hljs-operator,
+.hljs-punctuation,
+.hljs-tag { color: #c4beaf; }
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.function_.invoke__ { color: #64c3bd; }
+
+.hljs-type,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-constructor,
+.hljs-typing { color: #c8b362; }
+
+.hljs-built_in,
+.hljs-module { color: #75a6cf; }
+
+.hljs-string,
+.hljs-regexp,
+.hljs-code,
+.hljs-meta .hljs-string { color: #77b884; }
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-char.escape_,
+.hljs-variable.constant_,
+.hljs-template-variable,
+.hljs-formula { color: #e0b669; }
+
+.hljs-meta,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-selector-attr,
+.hljs-selector-pseudo { color: #eb94b5; }
+
+.hljs-meta.prompt_ { color: #7c766a; }
+
+.hljs-variable,
+.hljs-params,
+.hljs-property,
+.hljs-subst { color: #cfcec3; }
+
+.hljs-name { color: #fd8760; }
+.hljs-attr,
+.hljs-attribute { color: #64c3bd; }
+
+.hljs-section { color: #fd8760; font-weight: bold; }
+.hljs-bullet { color: #fd8760; }
+.hljs-quote { color: #c4beaf; font-style: italic; }
+.hljs-link { color: #64c3bd; text-decoration: underline; }
+
+.hljs-addition { color: #77b884; }
+.hljs-deletion { color: #fe7a6a; }
+
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }

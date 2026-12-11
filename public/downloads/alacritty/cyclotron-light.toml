@@ -1,0 +1,64 @@
+# Cyclotron Light, for Alacritty.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+[colors.primary]
+background = "#f2f0e8"
+foreground = "#2a2920"
+dim_foreground = "#4a4538"
+
+[colors.cursor]
+text = "#f2f0e8"
+cursor = "#b84820"
+
+[colors.vi_mode_cursor]
+text = "#f2f0e8"
+cursor = "#188580"
+
+[colors.selection]
+text = "CellForeground"
+background = "#cbc8bc"
+
+[colors.search.matches]
+foreground = "#f2f0e8"
+background = "#8a7520"
+
+[colors.search.focused_match]
+foreground = "#f2f0e8"
+background = "#188580"
+
+[colors.footer_bar]
+foreground = "#2a2920"
+background = "#e9e7df"
+
+[colors.hints.start]
+foreground = "#f2f0e8"
+background = "#b84820"
+
+[colors.hints.end]
+foreground = "#f2f0e8"
+background = "#a07828"
+
+[colors.line_indicator]
+foreground = "None"
+background = "None"
+
+[colors.normal]
+black = "#d4d1c7" # border
+red = "#b83a2e" # red
+green = "#3a7a4a" # green
+yellow = "#8a7520" # yellow
+blue = "#3a6a90" # blue
+magenta = "#6a558a" # purple
+cyan = "#188580" # teal
+white = "#2a2920" # fg
+
+[colors.bright]
+black = "#4a4538" # dim
+red = "#b84820" # orange
+green = "#3a7a4a" # green
+yellow = "#8a7520" # yellow
+blue = "#3a6a90" # blue
+magenta = "#a85878" # pink
+cyan = "#188580" # teal
+white = "#2a2920" # fg

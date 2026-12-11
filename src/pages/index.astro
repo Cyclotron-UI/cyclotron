@@ -1,0 +1,282 @@
+---
+import Art from '../components/Art.astro';
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import Editor from '../components/Editor.astro';
+import Palette from '../components/Palette.astro';
+import Ports from '../components/Ports.astro';
+import { ports } from '../data/ports.ts';
+import cyclotron from '../assets/art/cyclotron.png';
+import beakers from '../assets/art/beakers.png';
+import prism from '../assets/art/prism.png';
+import planet from '../assets/art/planet.png';
+import flower from '../assets/art/flower.png';
+
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+// With `site` set in astro.config.mjs the install commands are written with
+// absolute URLs at build time; otherwise the script below fills them in.
+const base = Astro.site ? new URL(`${root}/downloads`, Astro.site).href : '{{base}}';
+---
+
+<Base
+  title="Cyclotron"
+  description={`Cyclotron, a warm atomic-age color theme in light and dark, for ${ports.length} tools.`}
+>
+  <header class="wrap flex items-center justify-between gap-4 py-5">
+    <a
+      class="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.02em] text-foreground no-underline"
+      href="#"
+    >
+      <svg viewBox="0 0 32 32" aria-hidden="true" class="size-[30px]">
+        <path d="M23.66 22.43A10 10 0 1 1 18.59 6.34" fill="none" stroke="var(--color-foreground)" stroke-width="5.5" />
+        <circle cx="24.66" cy="11" r="3.2" fill="var(--color-orange)" />
+      </svg>
+      Cyclotron
+    </a>
+    <nav class="flex items-center gap-[clamp(12px,3vw,28px)]">
+      <a href="#preview" class="hidden text-[0.9375rem] text-dim no-underline hover:text-orange sm:inline">
+        Preview
+      </a>
+      <a href="#palette" class="hidden text-[0.9375rem] text-dim no-underline hover:text-orange sm:inline">
+        Palette
+      </a>
+      <a href="#ports" class="hidden text-[0.9375rem] text-dim no-underline hover:text-orange sm:inline">
+        Ports
+      </a>
+      <a
+        href="https://github.com/c9rgreen/cyclotron"
+        rel="noopener"
+        class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-[0.8125rem] leading-none font-medium text-foreground no-underline hover:border-orange"
+      >
+        <Icon name="github-logo" weight="bold" class="size-[1.1em]" />
+        GitHub
+      </a>
+      <button
+        type="button"
+        class="min-w-18 cursor-pointer rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-[0.8125rem] leading-none font-medium text-foreground hover:border-orange"
+        id="theme-toggle"
+        aria-label="Color theme: auto"
+      >
+        <span data-label>Auto</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pt-[clamp(40px,8vw,88px)]">
+      <div class="wrap">
+        <div class="mb-10 flex items-center justify-between gap-[clamp(24px,4vw,56px)]">
+          <div>
+            <p class="eyebrow">A color theme for technologists</p>
+            <h1 class="mb-6 max-w-[20ch] text-wrap text-[clamp(2.4rem,7vw,4.6rem)]">
+              Atomic-age palette for modern screens.
+            </h1>
+            <p class="lede text-lg">
+              Cyclotron is a warm light and dark theme expressed in{' '}
+              <a href="https://oklch.com" target="_blank" rel="noopener noreferrer">
+                OKLCH
+              </a>{' '}
+              for perceptual uniformity: every accent carries about the same visual weight, so no hue shouts over the
+              rest. It has ports for {ports.length}&nbsp; tools, from your terminal and editors to your browsers and
+              stylesheets. Every port ships both variants and follows your system appearance whenever possible.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a class="button button-primary" href={`${root}/downloads/cyclotron-all.zip`} download>
+                <Icon name="download-simple" weight="bold" />
+                Download every port (.zip)
+              </a>
+              <a class="button" href="#ports">
+                Install one at a time
+              </a>
+            </div>
+          </div>
+          <Art
+            src={cyclotron}
+            alt="Illustration of a cyclotron: a particle spirals out between two D-shaped electrodes and exits as a beam toward an atom."
+            widths={[480, 720, 960]}
+            sizes="clamp(260px, 38vw, 460px)"
+            media="(min-width: 768px)"
+            priority
+            class="hidden aspect-square w-[clamp(260px,38vw,460px)] shrink-0 rounded-2xl md:block"
+          />
+        </div>
+        <ul class="flex flex-wrap gap-x-4.5 gap-y-1.5 font-mono text-[0.8125rem] leading-snug">
+          {ports.map((p) => (
+            <li>
+              <a href={`#${p.id}`} class="text-muted no-underline hover:text-orange">
+                {p.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="preview" class="band [--color-accent:var(--color-blue)]">
+      <div class="wrap">
+        <div class="mb-10 flex items-center justify-between md:flex-row-reverse gap-[clamp(24px,4vw,56px)]">
+          <div>
+            <p class="eyebrow">Preview</p>
+            <h2>Light and dark variants</h2>
+            <p class="lede">Dark is derived from Light in OKLCH for visual continuity between the two.</p>
+          </div>
+          <Art
+            src={beakers}
+            alt="Illustration of three lab flasks holding red, blue, and green liquids, with colored bubbles rising along dashed trails."
+            widths={[380, 570, 760]}
+            sizes="clamp(240px, 30vw, 380px)"
+            class="hidden aspect-square w-[clamp(240px,30vw,380px)] shrink-0 rounded-2xl md:block"
+          />
+        </div>
+        <div class="grid grid-cols-1 gap-5 min-[900px]:grid-cols-2">
+          <Editor variant="light" />
+          <Editor variant="dark" />
+        </div>
+      </div>
+    </section>
+
+    <section id="palette" class="band band-plain [--color-accent:var(--color-red)]">
+      <div class="wrap">
+        <div class="mb-10 flex items-center justify-between gap-[clamp(24px,4vw,56px)]">
+          <div>
+            <p class="eyebrow">Palette</p>
+            <h2>Sixteen colors</h2>
+            <p class="lede">
+              Each swatch shows its hex and its OKLCH value. Click to copy the hex, or grab them all as{' '}
+              <a href="#css">CSS variables</a>.
+            </p>
+          </div>
+          <Art
+            src={prism}
+            alt="Illustration of a glass prism splitting a beam of white light into a fan of rainbow bands, framed by dashed arcs and small glowing dots."
+            widths={[380, 570, 760]}
+            sizes="clamp(240px, 30vw, 380px)"
+            class="hidden aspect-square w-[clamp(240px,30vw,380px)] shrink-0 rounded-2xl md:block"
+          />
+        </div>
+        <div class="grid grid-cols-1 gap-5 min-[900px]:grid-cols-2">
+          <Palette variant="light" />
+          <Palette variant="dark" />
+        </div>
+      </div>
+    </section>
+
+    <section id="ports" class="band [--color-accent:var(--color-purple)]">
+      <div class="wrap">
+        <div class="mb-10 flex items-center justify-between md:flex-row-reverse gap-[clamp(24px,4vw,56px)]">
+          <div>
+            <p class="eyebrow">Ports</p>
+            <h2>Install it everywhere</h2>
+            <p class="lede">
+              Search or filter by kind, then pick a tool for its downloads and the commands that put them where it
+              looks. Want everything?{' '}
+              <a href={`${root}/downloads/cyclotron-all.zip`} download>
+                Grab the bundle
+              </a>
+              .
+            </p>
+          </div>
+          <Art
+            src={planet}
+            alt="Illustration of a teal ringed planet with red, gold, and purple rings, circled by dashed orbits carrying two small moons among scattered stars."
+            widths={[380, 570, 760]}
+            sizes="clamp(240px, 30vw, 380px)"
+            class="hidden aspect-square w-[clamp(240px,30vw,380px)] shrink-0 rounded-2xl md:block"
+          />
+        </div>
+        <Ports base={base} />
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap flex flex-col items-center gap-4 py-[clamp(40px,7vw,72px)] text-center">
+    <Art
+      src={flower}
+      alt="Illustration of a stylized flower in orange and pink, with teal and green leaves, beneath a glowing yellow sun."
+      widths={[220, 440, 660]}
+      sizes="clamp(140px, 22vw, 220px)"
+      class="aspect-square w-[clamp(140px,22vw,220px)] rounded-2xl"
+    />
+    <p class="font-mono text-[0.8125rem] text-muted">
+      A{' '}
+      <a href="https://saguaro.space" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-orange">
+        Saguaro Space
+      </a>{' '}
+      project
+    </p>
+  </footer>
+
+  <div
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-3 rounded-full bg-foreground px-3.5 py-2 font-mono text-[0.8125rem] leading-none font-medium text-background opacity-0 transition duration-150 [&.show]:translate-y-0 [&.show]:opacity-100"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+</Base>
+
+<script>
+  // Install commands and notes: fill in the download URL when the build didn't know the site.
+  const base = `${location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}/downloads`;
+  document.querySelectorAll<HTMLElement>('pre[data-install] code, [data-notes] code').forEach((code) => {
+    if (code.textContent?.includes('{{base}}')) code.textContent = code.textContent.replaceAll('{{base}}', base);
+  });
+
+  // Theme toggle: auto → light → dark.
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle')!;
+  const label = toggle.querySelector('[data-label]')!;
+  const order = ['auto', 'light', 'dark'] as const;
+  type Mode = (typeof order)[number];
+  const show = (mode: Mode) => {
+    label.textContent = mode[0].toUpperCase() + mode.slice(1);
+    toggle.setAttribute('aria-label', `Color theme: ${mode}`);
+  };
+  show((root.dataset.theme as Mode) ?? 'auto');
+  toggle.addEventListener('click', () => {
+    const current = (root.dataset.theme as Mode) ?? 'auto';
+    const next = order[(order.indexOf(current) + 1) % order.length];
+    if (next === 'auto') delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try {
+      if (next === 'auto') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch {}
+    show(next);
+  });
+
+  // Copying.
+  const toast = document.getElementById('toast')!;
+  let timer: number | undefined;
+  const copied = (text: string) => {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => toast.classList.remove('show'), 1400);
+  };
+  const copy = async (text: string, message: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copied(message);
+    } catch {
+      copied('Copy failed: select the text instead');
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const swatch = target.closest<HTMLElement>('[data-copy]');
+    if (swatch) copy(swatch.dataset.copy!, `Copied ${swatch.dataset.copy}`);
+    const button = target.closest<HTMLElement>('[data-copy-pre]');
+    const pre = button?.closest('[data-snippet]')?.querySelector('pre');
+    if (button && pre) {
+      // The button confirms in place: the toast sits under an open modal dialog.
+      navigator.clipboard.writeText(pre.textContent ?? '').then(
+        () => {
+          button.dataset.copied = '';
+          clearTimeout(Number(button.dataset.timer));
+          button.dataset.timer = String(setTimeout(() => delete button.dataset.copied, 1600));
+        },
+        () => copied('Copy failed: select the text instead'),
+      );
+    }
+  });
+</script>

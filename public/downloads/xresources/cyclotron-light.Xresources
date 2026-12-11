@@ -1,0 +1,46 @@
+! Cyclotron Light, for X resources.
+! Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+! tokens and regenerate rather than editing this file.
+!
+! Merge with: xrdb -merge ~/.config/X11/cyclotron-light.Xresources
+
+*.foreground: #2a2920
+*.background: #f2f0e8
+*.cursorColor: #b84820
+*.pointerColorForeground: #2a2920
+*.pointerColorBackground: #f2f0e8
+*.highlightColor: #cbc8bc
+*.highlightTextColor: #2a2920
+
+! black (border)
+*.color0: #d4d1c7
+! red (red)
+*.color1: #b83a2e
+! green (green)
+*.color2: #3a7a4a
+! yellow (yellow)
+*.color3: #8a7520
+! blue (blue)
+*.color4: #3a6a90
+! magenta (purple)
+*.color5: #6a558a
+! cyan (teal)
+*.color6: #188580
+! white (fg)
+*.color7: #2a2920
+! bright black (dim)
+*.color8: #4a4538
+! bright red (orange)
+*.color9: #b84820
+! bright green (green)
+*.color10: #3a7a4a
+! bright yellow (yellow)
+*.color11: #8a7520
+! bright blue (blue)
+*.color12: #3a6a90
+! bright magenta (pink)
+*.color13: #a85878
+! bright cyan (teal)
+*.color14: #188580
+! bright white (fg)
+*.color15: #2a2920

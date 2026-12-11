@@ -1,0 +1,249 @@
+---
+// A Neovim-style window in one variant, highlighted with the roles from
+// nvim/colors/cyclotron.lua: keywords orange, functions teal, strings green,
+// numbers and constants amber, types yellow, modules blue, storage purple, preprocessor
+// pink, operators and delimiters dim, comments muted.
+interface Props {
+  variant: 'light' | 'dark';
+}
+const { variant } = Astro.props;
+const name = variant === 'light' ? 'Cyclotron Light' : 'Cyclotron Dark';
+const cursorLine = 7;
+
+// Each line is a list of [class, text] tokens; class '' is plain fg.
+type Line = [string, string][];
+const lines: Line[] = [
+  [['c', '// Accelerate a particle until it clears the extraction limit.']],
+  [
+    ['p', 'use'],
+    ['', ' '],
+    ['m', 'crate'],
+    ['o', '::'],
+    ['m', 'magnet'],
+    ['o', ';'],
+  ],
+  [],
+  [
+    ['st', 'const'],
+    ['', ' '],
+    ['n', 'LIMIT'],
+    ['o', ': '],
+    ['t', 'f64'],
+    ['o', ' = '],
+    ['n', '4.2e9'],
+    ['o', ';'],
+  ],
+  [],
+  [
+    ['st', 'pub'],
+    ['', ' '],
+    ['k', 'fn'],
+    ['', ' '],
+    ['f', 'orbit'],
+    ['o', '('],
+    ['', 'p'],
+    ['o', ': &'],
+    ['st', 'mut'],
+    ['', ' '],
+    ['t', 'Particle'],
+    ['o', ', '],
+    ['', 'turns'],
+    ['o', ': '],
+    ['t', 'u32'],
+    ['o', ') -> &'],
+    ['st', "'static"],
+    ['', ' '],
+    ['t', 'str'],
+    ['o', ' {'],
+  ],
+  [
+    ['', '    '],
+    ['k', 'for'],
+    ['', ' _ '],
+    ['k', 'in'],
+    ['', ' '],
+    ['n', '0'],
+    ['o', '..'],
+    ['', 'turns'],
+    ['o', ' {'],
+  ],
+  [
+    ['', '        p.energy '],
+    ['o', '+='],
+    ['', ' '],
+    ['f', 'kick'],
+    ['o', '('],
+    ['', 'p'],
+    ['o', ', '],
+    ['m', 'magnet'],
+    ['o', '::'],
+    ['n', 'FIELD'],
+    ['o', '.'],
+    ['', 'strength'],
+    ['o', ');'],
+  ],
+  [
+    ['', '    '],
+    ['o', '}'],
+  ],
+  [
+    ['', '    '],
+    ['k', 'if'],
+    ['', ' p.energy '],
+    ['o', '>'],
+    ['', ' '],
+    ['search', 'LIMIT'],
+    ['', ' '],
+    ['o', '{'],
+    ['', ' '],
+    ['s', '"extracted"'],
+    ['', ' '],
+    ['o', '}'],
+    ['', ' '],
+    ['k', 'else'],
+    ['', ' '],
+    ['o', '{'],
+    ['', ' '],
+    ['s', '"circulating"'],
+    ['', ' '],
+    ['o', '}'],
+  ],
+  [['o', '}']],
+];
+---
+
+<figure class="editor" data-variant={variant} aria-label={`${name} in Neovim`}>
+  <div class="chrome">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="title">{name}</span>
+  </div>
+  <div class="tabs">
+    <span class="tab active">orbit.rs</span>
+    <span class="tab">magnet.rs</span>
+  </div>
+  <pre class="code"><code>{lines.map((line, i) => (
+    <span class:list={['line', { cursor: i + 1 === cursorLine }]}><span class="nr">{i + 1}</span><span class="sign">{i + 1 === 8 ? '▎' : ' '}</span>{line.map(([cls, text]) => cls ? <span class={cls}>{text}</span> : text)}{i + 1 === 4 && <span class="vt">■ magic number: name the unit</span>}{'\n'}</span>
+  ))}</code></pre>
+</figure>
+
+<style>
+  .editor {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 var(--color-border),
+      0 18px 40px -24px rgb(0 0 0 / 0.45);
+    min-width: 0;
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-highlight);
+  }
+  .title {
+    margin-left: 8px;
+    font: 500 0.8125rem/1 var(--font-sans);
+    color: var(--color-dim);
+  }
+  .tabs {
+    display: flex;
+    font: 0.75rem/1 var(--font-mono);
+    background: var(--color-surface);
+    color: var(--color-muted);
+  }
+  .tab {
+    padding: 8px 14px;
+  }
+  .tab.active {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  .code {
+    margin: 0;
+    padding: 12px 0;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .line {
+    display: block;
+    padding-right: 16px;
+    white-space: pre;
+  }
+  .line.cursor {
+    background: var(--color-surface);
+  }
+  .nr {
+    display: inline-block;
+    width: 3.5ch;
+    text-align: right;
+    color: var(--color-muted);
+    user-select: none;
+  }
+  .cursor .nr {
+    color: var(--color-orange);
+    font-weight: 700;
+  }
+  .sign {
+    color: var(--color-blue);
+    user-select: none;
+    padding: 0 0.6ch 0 0.4ch;
+  }
+  .c {
+    color: var(--color-muted);
+    font-style: italic;
+  }
+  .k {
+    color: var(--color-orange);
+  }
+  .f {
+    color: var(--color-teal);
+  }
+  .s {
+    color: var(--color-green);
+  }
+  .n {
+    color: var(--color-amber);
+  }
+  .t {
+    color: var(--color-yellow);
+  }
+  .m {
+    color: var(--color-blue);
+  }
+  .st {
+    color: var(--color-purple);
+  }
+  .p {
+    color: var(--color-pink);
+  }
+  .o {
+    color: var(--color-dim);
+  }
+  .search {
+    background: var(--color-yellow);
+    color: var(--color-background);
+  }
+  .vt {
+    margin-left: 2ch;
+    padding: 0 0.6ch;
+    color: var(--color-yellow);
+    background: color-mix(in oklab, var(--color-yellow) 14%, var(--color-background));
+  }
+</style>

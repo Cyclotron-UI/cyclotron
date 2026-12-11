@@ -1,0 +1,223 @@
+---
+// The ports, option E: a search box and category chips over compact cards.
+// Each card links to #<port-id>, which opens that port's dialog, so the
+// hash also works as a deep link. Without JavaScript, the linked dialog
+// shows inline (dialog:target below) and the downloads still work.
+import PortDetails from './PortDetails.astro';
+import { categories, ports } from '../data/ports.ts';
+import Icon from './Icon.astro';
+import PortIcon from './PortIcon.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const category = Object.fromEntries(categories.map((c) => [c.id, c]));
+const accent = (id: string) => `--c: var(--color-${category[id].color})`;
+
+const chip =
+  'chip inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-(--band-surface,var(--color-surface)) px-3 py-1.5 text-[0.8125rem] leading-none font-medium text-foreground hover:border-(--c) aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background';
+const count = 'font-mono text-[0.6875rem] text-muted tabular-nums [[aria-pressed=true]_&]:text-background/70';
+const dot = 'size-2 rounded-full bg-(--c)';
+// "ghostty.org", "github.com/sharkdp/bat": enough to say where the link goes.
+const site = (href: string) => {
+  const u = new URL(href);
+  const host = u.hostname.replace(/^www\./, '');
+  return host === 'github.com' ? `${host}${u.pathname.replace(/\/$/, '')}` : host;
+};
+---
+
+<div data-ports>
+  <div class="mb-5 flex flex-wrap items-center gap-2.5">
+    <input
+      type="search"
+      data-search
+      placeholder="Search ports"
+      aria-label="Search ports"
+      autocomplete="off"
+      class="min-w-0 flex-[1_1_220px] max-w-80 rounded-full border border-border bg-(--band-surface,var(--color-surface)) px-4 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
+    />
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
+      <button type="button" class={chip} data-category="all" aria-pressed="true" style="--c: var(--color-accent)">
+        All <span class={count}>{ports.length}</span>
+      </button>
+      {categories.map((c) => (
+        <button type="button" class={chip} data-category={c.id} aria-pressed="false" style={accent(c.id)}>
+          <span class={dot}></span>
+          {c.label} <span class={count}>{ports.filter((p) => p.category === c.id).length}</span>
+        </button>
+      ))}
+    </div>
+    <span class="ml-auto font-mono text-xs text-muted" data-count aria-live="polite"></span>
+  </div>
+
+  <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-2.5">
+    {ports.map((p) => (
+      <li
+        data-port={p.id}
+        data-category={p.category}
+        data-text={`${p.name} ${p.summary} ${category[p.category].label}`.toLowerCase()}
+      >
+        <a
+          href={`#${p.id}`}
+          class="flex h-full flex-col gap-2 rounded-card border border-border bg-(--band-surface,var(--color-surface)) px-[15px] py-3.5 text-foreground no-underline transition-colors hover:border-(--c)"
+          style={accent(p.category)}
+          aria-haspopup="dialog"
+        >
+          <span class="flex min-h-24 items-center gap-3">
+            <PortIcon file={p.icon} size={96} class="size-24 flex-none" />
+            <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span class="text-base leading-snug font-semibold text-balance" data-hl={p.name}>
+                {p.name}
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] text-muted">
+                <span class={dot}></span>
+                {category[p.category].label}
+              </span>
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="hidden py-8 text-center text-dim" data-empty>
+    No port matches. Try another word, or pick All.
+  </p>
+
+  {ports.map((p) => (
+    <dialog
+      id={p.id}
+      aria-labelledby={`${p.id}-title`}
+      class="port-dialog m-auto max-h-[calc(100dvh-48px)] w-[min(640px,calc(100vw-32px))] rounded-[14px] border border-border bg-surface p-0 text-foreground backdrop:bg-[color-mix(in_oklab,var(--color-background)_55%,rgb(0_0_0/0.35))]"
+      style={accent(p.category)}
+    >
+      <div class="flex flex-col gap-4 p-6 outline-none" tabindex="-1" autofocus>
+        <div class="flex items-start justify-between gap-3">
+          <PortIcon file={p.icon} size={192} class="-my-3 -ml-3 size-36 flex-none sm:-my-4 sm:-ml-4 sm:size-48" />
+          <div class="flex flex-1 flex-col gap-1.5 self-center">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] text-muted">
+              <span class={dot}></span>
+              {category[p.category].label}
+            </span>
+            <h3 id={`${p.id}-title`} class="text-2xl">
+              {p.name}
+            </h3>
+            <a
+              href={p.homepage}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 self-start font-mono text-[0.8125rem] text-dim underline decoration-(--c) decoration-1 underline-offset-3 hover:text-(--c)"
+            >
+              {site(p.homepage)}
+              <Icon name="arrow-square-out" weight="bold" class="size-[1em] flex-none" label="(opens in a new tab)" />
+            </a>
+          </div>
+          <form method="dialog">
+            <button
+              aria-label="Close"
+              class="grid size-[30px] flex-none cursor-pointer place-items-center rounded-full border border-border bg-background text-dim hover:border-accent hover:text-foreground"
+            >
+              <Icon name="x" weight="bold" class="size-3" />
+            </button>
+          </form>
+        </div>
+        <p class="text-dim text-pretty">{p.summary}</p>
+        <PortDetails port={p} base={base} />
+      </div>
+    </dialog>
+  ))}
+</div>
+
+<style>
+  /* No JavaScript: a linked dialog shows inline under the cards. */
+  :global(:root:not(.js)) .port-dialog:target {
+    display: block;
+    position: static;
+    margin: 24px 0 0;
+    width: 100%;
+    max-height: none;
+  }
+  .port-dialog[open] {
+    animation: rise 160ms ease-out;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .port-dialog[open] {
+      animation: none;
+    }
+  }
+  :global(mark) {
+    background: color-mix(in oklab, var(--color-amber) 30%, transparent);
+    color: inherit;
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ports]');
+  if (root) {
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-port]')];
+    const countEl = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    let category = 'all';
+
+    const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
+    const highlight = (text: string, q: string) => {
+      const i = q ? text.toLowerCase().indexOf(q) : -1;
+      return i < 0
+        ? esc(text)
+        : `${esc(text.slice(0, i))}<mark>${esc(text.slice(i, i + q.length))}</mark>${esc(text.slice(i + q.length))}`;
+    };
+
+    const render = () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      for (const item of items) {
+        const match =
+          (category === 'all' || item.dataset.category === category) && (!q || item.dataset.text!.includes(q));
+        item.hidden = !match;
+        if (match) shown++;
+        item.querySelectorAll<HTMLElement>('[data-hl]').forEach((el) => (el.innerHTML = highlight(el.dataset.hl!, q)));
+      }
+      countEl.textContent = `${shown} of ${items.length}`;
+      empty.classList.toggle('hidden', shown > 0);
+    };
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        category = chip.dataset.category!;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        render();
+      });
+    }
+    search.addEventListener('input', render);
+    render();
+
+    // Dialogs follow the hash: #ghostty opens Ghostty's, closing clears it.
+    const dialogFor = (hash: string) => {
+      const el = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      return el instanceof HTMLDialogElement && root.contains(el) ? el : null;
+    };
+    const sync = () => {
+      const target = dialogFor(location.hash);
+      root.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d !== target && d.close());
+      if (target && !target.open) target.showModal();
+    };
+    root.querySelectorAll<HTMLDialogElement>('dialog').forEach((d) => {
+      d.addEventListener('close', () => {
+        if (dialogFor(location.hash) === d) history.replaceState(null, '', location.pathname + location.search);
+      });
+      // A click on the backdrop (the dialog element itself) closes it.
+      d.addEventListener('click', (e) => e.target === d && d.close());
+    });
+    window.addEventListener('hashchange', sync);
+    sync();
+  }
+</script>

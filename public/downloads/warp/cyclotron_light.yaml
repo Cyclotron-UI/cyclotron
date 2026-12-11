@@ -1,0 +1,29 @@
+# Cyclotron Light, for Warp.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+name: Cyclotron Light
+accent: "#b84820"
+cursor: "#b84820"
+background: "#f2f0e8"
+foreground: "#2a2920"
+details: lighter
+terminal_colors:
+  normal:
+    black: "#d4d1c7" # border
+    red: "#b83a2e" # red
+    green: "#3a7a4a" # green
+    yellow: "#8a7520" # yellow
+    blue: "#3a6a90" # blue
+    magenta: "#6a558a" # purple
+    cyan: "#188580" # teal
+    white: "#2a2920" # fg
+  bright:
+    black: "#4a4538" # dim
+    red: "#b84820" # orange
+    green: "#3a7a4a" # green
+    yellow: "#8a7520" # yellow
+    blue: "#3a6a90" # blue
+    magenta: "#a85878" # pink
+    cyan: "#188580" # teal
+    white: "#2a2920" # fg

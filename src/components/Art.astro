@@ -1,0 +1,47 @@
+---
+// An illustration from src/assets/art, resized at build time and served as
+// AVIF with a WebP fallback. With `media`, nothing is fetched unless the
+// query matches: use it for art that is hidden at some viewport sizes but
+// too important to lazy-load.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Widths to generate, in device pixels. */
+  widths: number[];
+  /** The rendered width, as an `<img sizes>` value. */
+  sizes: string;
+  class?: string;
+  media?: string;
+  /** Above the fold: load eagerly and at high priority. */
+  priority?: boolean;
+}
+const { src, alt, widths, sizes, class: className, media, priority = false } = Astro.props;
+
+const sources = await Promise.all(
+  (['avif', 'webp'] as const).map(async (format) => ({
+    type: `image/${format}`,
+    srcset: (await getImage({ src, widths, format })).srcSet.attribute,
+  })),
+);
+// The <img> src is what loads when no <source> applies. With `media` that
+// must be nothing, so it gets an empty GIF instead of a real file.
+const blank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const fallback = media ? blank : (await getImage({ src, width: Math.min(...widths), format: 'webp' })).src;
+---
+
+<picture class="contents">
+  {sources.map((s) => (
+    <source type={s.type} srcset={s.srcset} sizes={sizes} media={media} />
+  ))}
+  <img
+    src={fallback}
+    alt={alt}
+    width={src.width}
+    height={src.height}
+    class={className}
+    {...(priority ? { fetchpriority: 'high' } : { loading: 'lazy', decoding: 'async' })}
+  />
+</picture>

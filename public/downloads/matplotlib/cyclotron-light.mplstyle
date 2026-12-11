@@ -1,0 +1,38 @@
+# Cyclotron Light, for matplotlib.
+# Generated from tokens/cyclotron.json in the Cyclotron repository; edit the
+# tokens and regenerate rather than editing this file.
+
+axes.prop_cycle: cycler('color', ['3a6a90', 'b84820', '3a7a4a', 'b83a2e', '6a558a', 'a07828', 'a85878', '8a8478', '8a7520', '188580'])
+
+figure.facecolor: f2f0e8
+figure.edgecolor: f2f0e8
+savefig.facecolor: auto
+savefig.edgecolor: auto
+
+text.color: 2a2920
+
+axes.facecolor: f2f0e8
+axes.edgecolor: 8a8478
+axes.labelcolor: 4a4538
+axes.titlecolor: 2a2920
+
+xtick.color: 8a8478
+ytick.color: 8a8478
+xtick.labelcolor: 4a4538
+ytick.labelcolor: 4a4538
+
+grid.color: d4d1c7
+
+legend.facecolor: e9e7df
+legend.edgecolor: d4d1c7
+legend.labelcolor: 2a2920
+
+patch.facecolor: 3a6a90
+patch.edgecolor: f2f0e8
+hatch.color: 8a8478
+
+boxplot.boxprops.color: 4a4538
+boxplot.whiskerprops.color: 4a4538
+boxplot.capprops.color: 4a4538
+boxplot.medianprops.color: b84820
+boxplot.flierprops.markeredgecolor: 8a8478
