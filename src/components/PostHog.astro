@@ -1,8 +1,10 @@
 <script>
   import posthog from 'posthog-js';
 
-  // Project tokens are public, client-side keys; safe to ship in the bundle.
-  if (import.meta.env.PROD) {
+  // Analytics for the official site only. The project token is a public,
+  // client-side key, but forks and local builds deployed elsewhere shouldn't
+  // report to it, so it only loads on the production hostname.
+  if (import.meta.env.PROD && location.hostname === 'cyclotron.page') {
     posthog.init('phc_yV6AiKpG5VJLwRmUbngKNYsirGxBFoCEdaEBiJQhDoyT', {
       api_host: 'https://us.i.posthog.com',
       defaults: '2025-05-24',
