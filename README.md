@@ -56,7 +56,8 @@ versions published at least 14 days ago.
 `site` in `astro.config.mjs` is `https://cyclotron.page`, so the install
 commands are written with absolute URLs at build time. If you deploy a fork,
 change it to your own domain, or remove it and the page fills the URLs in
-from its own origin. Analytics (PostHog) only load on `cyclotron.page`.
+from its own origin. Analytics (PostHog) only load on `cyclotron.page`, and
+only when `PUBLIC_POSTHOG_KEY` is set at build time (see `.env.example`).
 
 ## Contributing
 
