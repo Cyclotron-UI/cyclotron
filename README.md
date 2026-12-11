@@ -1,7 +1,15 @@
 # Cyclotron
 
-The site for the Cyclotron color theme: a preview of both variants, the
-palette, and downloads plus install commands for every port.
+A warm, atomic-age color theme in light and dark, with ports for editors,
+terminals, shells, and more.
+
+**[cyclotron.page](https://cyclotron.page)**: preview both variants, browse
+the palette, and get downloads and install commands for every port.
+
+![The Cyclotron Light and Dark palettes](public/images/cyclotron-palettes.png)
+
+This repository holds the theme's color tokens, the generators that turn
+them into each port, the generated files, and the site.
 
 ## Layout
 
@@ -44,9 +52,14 @@ The repo requires pnpm (`devEngines` in `package.json`), and
 `pnpm-workspace.yaml` sets a two-week cooldown: pnpm only installs package
 versions published at least 14 days ago.
 
-Set `site` in `astro.config.mjs` once the site has a domain. The install
-commands are then written with absolute URLs at build time; until then the
-page fills them in from its own origin.
+`site` in `astro.config.mjs` is `https://cyclotron.page`, so the install
+commands are written with absolute URLs at build time. If you deploy a fork,
+change it to your own domain, or remove it and the page fills the URLs in
+from its own origin. Analytics (PostHog) only load on `cyclotron.page`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
@@ -56,4 +69,14 @@ derived from the light palette.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE).
+
+The illustrations in `src/assets/art/` were generated with Google Gemini and
+are provided under the same MIT terms as the rest of the repository, to the
+extent any rights in them exist.
+
+## Trademarks
+
+Product names and the tools Cyclotron has ports for are trademarks of their
+respective owners. Cyclotron is an independent project and is not affiliated
+with or endorsed by them. The port artwork doesn't use official logos.
