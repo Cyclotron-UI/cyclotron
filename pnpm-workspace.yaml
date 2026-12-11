@@ -10,6 +10,10 @@ minimumReleaseAgeExclude:
 # core-js (via posthog-js) only prints a postinstall banner.
 # sharp (used by the favicon generator) ships prebuilt binaries; its build
 # script only compiles from source as a fallback, so it does not need to run.
+# esbuild and workerd (via wrangler) also ship platform binaries as optional
+# dependencies; their install scripts only verify or fetch them as a fallback.
 allowBuilds:
   core-js: false
+  esbuild: false
   sharp: false
+  workerd: false
