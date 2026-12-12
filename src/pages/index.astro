@@ -65,7 +65,7 @@ const base = Astro.site ? new URL(`${root}/downloads`, Astro.site).href : '{{bas
   <main>
     <section class="pt-[clamp(40px,8vw,88px)]">
       <div class="wrap">
-        <div class="mb-10 flex items-center justify-between gap-[clamp(24px,4vw,56px)]">
+        <div class="mb-10 flex items-center justify-between gap-[clamp(16px,2.5vw,28px)]">
           <div>
             <p class="eyebrow">A color theme for technologists</p>
             <h1 class="mb-6 max-w-[20ch] text-wrap text-[clamp(2.4rem,7vw,4.6rem)]">
@@ -93,11 +93,11 @@ const base = Astro.site ? new URL(`${root}/downloads`, Astro.site).href : '{{bas
           <Art
             src={cyclotron}
             alt="Illustration of a cyclotron: a particle spirals out between two D-shaped electrodes and exits as a beam toward an atom."
-            widths={[480, 720, 960]}
-            sizes="clamp(260px, 38vw, 460px)"
+            widths={[540, 810, 1024]}
+            sizes="clamp(300px, 44vw, 540px)"
             media="(min-width: 768px)"
             priority
-            class="hidden aspect-square w-[clamp(260px,38vw,460px)] shrink-0 rounded-2xl md:block"
+            class="hidden aspect-square w-[clamp(300px,44vw,540px)] shrink-0 rounded-2xl md:block"
           />
         </div>
         <ul class="flex flex-wrap gap-x-4.5 gap-y-1.5 font-mono text-[0.8125rem] leading-snug">
