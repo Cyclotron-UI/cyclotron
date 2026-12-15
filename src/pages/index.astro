@@ -100,15 +100,6 @@ const base = Astro.site ? new URL(`${root}/downloads`, Astro.site).href : '{{bas
             class="hidden aspect-square w-[clamp(300px,44vw,540px)] shrink-0 rounded-2xl md:block"
           />
         </div>
-        <ul class="flex flex-wrap gap-x-4.5 gap-y-1.5 font-mono text-[0.8125rem] leading-snug">
-          {ports.map((p) => (
-            <li>
-              <a href={`#${p.id}`} class="text-muted no-underline hover:text-orange">
-                {p.name}
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 
