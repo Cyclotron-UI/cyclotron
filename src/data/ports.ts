@@ -1303,6 +1303,7 @@ curl -fsSL -o ~/Library/Colors/"Cyclotron Dark.clr" {{base}}/macos/cyclotron-dar
     id: 'css',
     category: 'web',
     name: 'CSS',
+    icon: 'CSS.png',
     homepage: 'https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch',
     summary:
       'Every color as an OKLCH custom property: fixed light and dark sets, plus tokens that follow color-scheme.',
@@ -1328,6 +1329,7 @@ a { color: var(--cyclotron-orange); }
     id: 'tailwind',
     category: 'web',
     name: 'Tailwind CSS',
+    icon: 'Tailwind.png',
     homepage: 'https://tailwindcss.com',
     summary:
       'A Tailwind v4 theme: bg-background, text-orange, border-border and friends follow color-scheme with no dark: variants. This site is built with it.',
@@ -1348,6 +1350,7 @@ a { color: var(--cyclotron-orange); }
     id: 'prism',
     category: 'web',
     name: 'Prism.js',
+    icon: 'Prismjs.png',
     homepage: 'https://prismjs.com',
     summary:
       'Syntax highlighting for web pages with the Neovim roles. One file follows the system appearance; two more pin a variant.',
@@ -1370,6 +1373,7 @@ a { color: var(--cyclotron-orange); }
     id: 'highlightjs',
     category: 'web',
     name: 'highlight.js',
+    icon: 'Highlightjs.png',
     homepage: 'https://highlightjs.org',
     summary:
       'Syntax highlighting for web pages with the Neovim roles, including the v11 scope classes. One file follows the system appearance; two more pin a variant.',
@@ -1392,6 +1396,7 @@ a { color: var(--cyclotron-orange); }
     id: 'pygments',
     category: 'web',
     name: 'Pygments',
+    icon: 'Pygments.png',
     homepage: 'https://pygments.org',
     summary:
       'Styles with the Neovim roles, installable with pip, for Sphinx, MkDocs, Jupyter and pygmentize. Stylesheets for .highlight markup come with it.',
@@ -1416,6 +1421,7 @@ pygments_dark_style = 'cyclotron-dark'  # Furo and other themes with a dark mode
     id: 'shiki',
     category: 'web',
     name: 'Shiki',
+    icon: 'Shiki.png',
     homepage: 'https://shiki.style',
     summary:
       'The VS Code themes as Shiki themes, for Astro, VitePress, Starlight and anything else that highlights with Shiki.',
@@ -1446,6 +1452,7 @@ const html = await codeToHtml(code, {
     id: 'starlight',
     category: 'web',
     name: 'Starlight',
+    icon: 'Starlight.png',
     homepage: 'https://starlight.astro.build',
     summary:
       "Starlight's accent and gray scales in the palette, for both of its themes. Pairs with the Shiki themes for code blocks.",
@@ -1466,6 +1473,7 @@ const html = await codeToHtml(code, {
     id: 'vitepress',
     category: 'web',
     name: 'VitePress',
+    icon: 'VitePress.png',
     homepage: 'https://vitepress.dev',
     summary:
       "The default theme's colors in the palette: orange brand, warm paper or dark neutrals, and custom blocks in the diagnostic roles.",
@@ -1486,6 +1494,7 @@ export default DefaultTheme;`,
     id: 'matplotlib',
     category: 'web',
     name: 'matplotlib',
+    icon: 'Matplotlib.png',
     homepage: 'https://matplotlib.org',
     summary:
       'Style sheets for figures, axes, grids and legends, with a ten-color cycle in the same order as matplotlib’s own C0–C9.',
