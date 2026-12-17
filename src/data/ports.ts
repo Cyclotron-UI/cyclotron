@@ -1288,7 +1288,8 @@ curl -fsSL -o ~/Library/Colors/"Cyclotron Dark.clr" {{base}}/macos/cyclotron-dar
     name: 'Slack',
     icon: 'Slack.png',
     homepage: 'https://slack.com',
-    summary: 'Theme strings for the sidebar: the orange accent on the active channel, warm paper or dark neutrals.',
+    summary:
+      'Four-color theme strings: the orange accent on selected items, warm paper or dark neutrals for navigation.',
     files: [
       { label: 'Dark', out: 'slack/cyclotron-dark.txt' },
       { label: 'Light', out: 'slack/cyclotron-light.txt' },
@@ -1296,7 +1297,7 @@ curl -fsSL -o ~/Library/Colors/"Cyclotron Dark.clr" {{base}}/macos/cyclotron-dar
     install: `curl -fsSL {{base}}/slack/cyclotron-dark.txt | pbcopy # or cyclotron-light.txt`,
     notes: [
       'In Slack, open Preferences → Appearance → Custom theme, click Import theme next to Theme Colors, paste, and Apply. Set Slack to dark or light mode to match.',
-      'These are ten-color legacy theme strings. The redesigned Slack maps them onto its own color set, so the result is close to the palette rather than exact.',
+      'Each string holds the four custom theme colors in order: system navigation, selected items, presence indication, notifications. Turn off Window gradient to keep the navigation color flat.',
     ],
   },
   {
