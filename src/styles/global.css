@@ -54,6 +54,13 @@
     font-stretch: 87.5%;
   }
 
+  /* Art and port icons wrap <picture> in display: contents, which would make
+   * each <source> a zero-width flex item, and Firefox renders <source> as a
+   * block, so every one added a gap beside the image. */
+  source {
+    display: none;
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
@@ -73,11 +80,12 @@
 }
 
 @utility wrap {
-  @apply mx-auto max-w-[1120px] px-[clamp(16px,4vw,40px)];
+  --gutter: clamp(16px, 4vw, 40px);
+  @apply mx-auto max-w-[1120px] px-(--gutter);
 }
 
 @utility eyebrow {
-  @apply mb-3 font-mono text-xs leading-none font-medium tracking-[0.12em] text-accent uppercase;
+  @apply mb-3 font-mono text-xs leading-[1.4] font-medium tracking-[0.12em] text-accent uppercase;
 }
 
 @utility lede {

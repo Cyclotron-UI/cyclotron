@@ -35,9 +35,14 @@ const site = (href: string) => {
       placeholder="Search ports"
       aria-label="Search ports"
       autocomplete="off"
-      class="min-w-0 flex-[1_1_220px] max-w-80 rounded-full border border-border bg-(--band-surface,var(--color-surface)) px-4 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
+      class="min-w-0 flex-[1_1_220px] rounded-full sm:max-w-80 border border-border bg-(--band-surface,var(--color-surface)) px-4 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
     />
-    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
+    <!-- On phones the chips scroll sideways in one row, bleeding to the screen edges. -->
+    <div
+      class="flex gap-1.5 max-sm:order-last max-sm:-mx-(--gutter) max-sm:w-[calc(100%+2*var(--gutter))] max-sm:overflow-x-auto max-sm:px-(--gutter) max-sm:[scrollbar-width:none] sm:flex-wrap [&>*]:flex-none"
+      role="group"
+      aria-label="Filter by category"
+    >
       <button type="button" class={chip} data-category="all" aria-pressed="true" style="--c: var(--color-accent)">
         All <span class={count}>{ports.length}</span>
       </button>
@@ -51,7 +56,7 @@ const site = (href: string) => {
     <span class="ml-auto font-mono text-xs text-muted" data-count aria-live="polite"></span>
   </div>
 
-  <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-2.5">
+  <ul class="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
     {ports.map((p) => (
       <li
         data-port={p.id}
@@ -60,13 +65,13 @@ const site = (href: string) => {
       >
         <a
           href={`#${p.id}`}
-          class="flex h-full flex-col gap-2 rounded-card border border-border bg-(--band-surface,var(--color-surface)) px-[15px] py-3.5 text-foreground no-underline transition-colors hover:border-(--c)"
+          class="flex h-full flex-col gap-2 rounded-card border border-border bg-(--band-surface,var(--color-surface)) px-2.5 py-3 sm:px-[15px] sm:py-3.5 text-foreground no-underline transition-colors hover:border-(--c)"
           style={accent(p.category)}
           aria-haspopup="dialog"
         >
-          <span class="flex min-h-24 items-center gap-3">
-            <PortIcon file={p.icon} size={96} class="size-24 flex-none" />
-            <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span class="flex flex-col items-center gap-1 text-center sm:min-h-24 sm:flex-row sm:gap-3 sm:text-left">
+            <PortIcon file={p.icon} size={96} class="size-20 flex-none sm:size-24" />
+            <span class="flex min-w-0 flex-1 flex-col items-center gap-0.5 sm:items-start">
               <span class="text-base leading-snug font-semibold text-balance" data-hl={p.name}>
                 {p.name}
               </span>
@@ -88,13 +93,13 @@ const site = (href: string) => {
     <dialog
       id={p.id}
       aria-labelledby={`${p.id}-title`}
-      class="port-dialog m-auto max-h-[calc(100dvh-48px)] w-[min(640px,calc(100vw-32px))] rounded-[14px] border border-border bg-surface p-0 text-foreground backdrop:bg-[color-mix(in_oklab,var(--color-background)_55%,rgb(0_0_0/0.35))]"
+      class="port-dialog m-auto outline-none max-h-[calc(100dvh-48px)] w-[min(640px,calc(100vw-32px))] rounded-[14px] border border-border max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:pb-[env(safe-area-inset-bottom)] bg-surface p-0 text-foreground backdrop:bg-[color-mix(in_oklab,var(--color-background)_55%,rgb(0_0_0/0.35))]"
       style={accent(p.category)}
     >
-      <div class="flex flex-col gap-4 p-6 outline-none" tabindex="-1" autofocus>
+      <div class="flex flex-col gap-4 p-5 outline-none sm:p-6" tabindex="-1" autofocus>
         <div class="flex items-start justify-between gap-3">
-          <PortIcon file={p.icon} size={192} class="-my-3 -ml-3 size-36 flex-none sm:-my-4 sm:-ml-4 sm:size-48" />
-          <div class="flex flex-1 flex-col gap-1.5 self-center">
+          <PortIcon file={p.icon} size={192} class="-my-2 -ml-2 size-28 flex-none sm:-my-4 sm:-ml-4 sm:size-48" />
+          <div class="flex min-w-0 flex-1 flex-col gap-1.5 self-center">
             <span class="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] text-muted">
               <span class={dot}></span>
               {category[p.category].label}
@@ -106,7 +111,7 @@ const site = (href: string) => {
               href={p.homepage}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 self-start font-mono text-[0.8125rem] text-dim underline decoration-(--c) decoration-1 underline-offset-3 hover:text-(--c)"
+              class="inline-flex max-w-full items-center gap-1 self-start font-mono text-[0.8125rem] wrap-anywhere text-dim underline decoration-(--c) decoration-1 underline-offset-3 hover:text-(--c)"
             >
               {site(p.homepage)}
               <Icon name="arrow-square-out" weight="bold" class="size-[1em] flex-none" label="(opens in a new tab)" />
@@ -144,6 +149,18 @@ const site = (href: string) => {
     from {
       opacity: 0;
       translate: 0 8px;
+    }
+  }
+  /* Phones: the dialog is a sheet docked to the bottom of the screen, and
+   * slides up from below it. */
+  @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+    .port-dialog[open] {
+      animation: dock 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+  @keyframes dock {
+    from {
+      translate: 0 100%;
     }
   }
   @media (prefers-reduced-motion: reduce) {

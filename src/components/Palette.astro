@@ -114,8 +114,9 @@ const labelColor = (hex: string) => (contrast(hex, p.bg) >= contrast(hex, p.fg) 
     color: var(--color-foreground);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 24px;
+    padding: clamp(16px, 4vw, 24px);
     min-width: 0;
+    container-type: inline-size;
   }
   h3 {
     margin: 0 0 1.25rem;
@@ -192,6 +193,33 @@ const labelColor = (hex: string) => (contrast(hex, p.bg) >= contrast(hex, p.fg) 
   .swatch.copied .hex {
     color: var(--color-green);
   }
+  /* Narrow cards: the OKLCH value would squeeze the role's use down to a few
+   * letters, so each swatch reads as two lines instead, role and use above,
+   * hex and OKLCH below. */
+  @container (max-width: 440px) {
+    .swatch {
+      grid-template-columns: 28px minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 12px;
+      row-gap: 0;
+    }
+    .chip {
+      grid-row: span 2;
+    }
+    .name,
+    .values {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .values {
+      justify-content: flex-start;
+      font-size: 0.75rem;
+    }
+    .lch {
+      font-size: inherit;
+    }
+  }
   .ansi {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -216,6 +244,13 @@ const labelColor = (hex: string) => (contrast(hex, p.bg) >= contrast(hex, p.fg) 
   @media (prefers-reduced-motion: reduce) {
     .ansi span {
       transition: none;
+    }
+  }
+  /* Phones: the card runs the full width of the screen. */
+  @media (max-width: 639px) {
+    .palette {
+      border-inline: 0;
+      border-radius: 0;
     }
   }
 </style>

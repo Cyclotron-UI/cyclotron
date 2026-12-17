@@ -181,6 +181,11 @@ const lines: Line[] = [
     line-height: 1.7;
     overflow-x: auto;
   }
+  @media (max-width: 480px) {
+    .code {
+      font-size: 0.72rem;
+    }
+  }
   .line {
     display: block;
     padding-right: 16px;
@@ -245,5 +250,12 @@ const lines: Line[] = [
     padding: 0 0.6ch;
     color: var(--color-yellow);
     background: color-mix(in oklab, var(--color-yellow) 14%, var(--color-background));
+  }
+  /* Phones: the card runs the full width of the screen. */
+  @media (max-width: 639px) {
+    .editor {
+      border-inline: 0;
+      border-radius: 0;
+    }
   }
 </style>
