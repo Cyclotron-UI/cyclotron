@@ -33,7 +33,11 @@ them into each port, the generated files, and the site.
   in `public/` from `src/assets/favicon.svg`, using the
   [RealFaviconGenerator](https://realfavicongenerator.net) libraries. These
   are committed too.
-- `public/downloads/` and the two `src/data/palette*.json` files are generated
+- `colors/cyclotron.vim` is a copy of the Vim port at the repository root, so
+  the repository installs as a Vim or Neovim plugin (and is picked up by
+  [vimcolorschemes](https://vimcolorschemes.com)). The Lua port stays out of
+  it because it needs mini.nvim.
+- `public/downloads/`, `colors/` and the two `src/data/palette*.json` files are generated
   but committed, so the site builds without running the generators.
 
 ## Commands

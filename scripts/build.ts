@@ -7,8 +7,10 @@
 // the tokens to the files (or zip archives) it publishes. This script writes
 // them under public/downloads/, then src/data/palette.json (hexes) and
 // palette-oklch.json (the OKLCH source values) for the site, the README's
-// palette preview in public/images/, and cyclotron-all.zip with everything. The outputs are committed, so the site
-// builds without running this. Needs the `zip` command.
+// palette preview in public/images/, colors/cyclotron.vim at the repo root (so
+// the repository installs as a Vim/Neovim plugin), and cyclotron-all.zip with
+// everything. The outputs are committed, so the site builds without running
+// this. Needs the `zip` command.
 
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -66,6 +68,15 @@ for (const id of modules) {
 // The site is styled with the Tailwind port itself.
 if (modules.includes('tailwind'))
   cpSync(join(downloads, 'tailwind/cyclotron.tailwind.css'), join(root, 'src/styles/cyclotron.tailwind.css'));
+
+// Plugin managers (and vimcolorschemes.com) load colorschemes from colors/ at
+// the repository root. Only the standalone Vim scheme goes there: it works in
+// Vim and Neovim alike, while the Lua scheme needs mini.nvim installed.
+if (modules.includes('vim')) {
+  mkdirSync(join(root, 'colors'), { recursive: true });
+  cpSync(join(downloads, 'vim/cyclotron.vim'), join(root, 'colors/cyclotron.vim'));
+  console.log(`${'plugin'.padEnd(10)} colors/cyclotron.vim`);
+}
 
 // The site reads the sixteen roles per variant from here: the derived hexes,
 // and the OKLCH source values exactly as the tokens write them.
