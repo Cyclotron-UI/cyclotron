@@ -119,7 +119,7 @@ const base = Astro.site ? new URL(`${root}/downloads`, Astro.site).href : '{{bas
             class="hidden aspect-square w-[clamp(240px,30vw,380px)] shrink-0 rounded-2xl md:block"
           />
         </div>
-        <div class="grid grid-cols-1 gap-5 max-sm:-mx-(--gutter) min-[900px]:grid-cols-2">
+        <div class="grid grid-cols-1 gap-5 min-[900px]:grid-cols-2">
           <Editor variant="light" />
           <Editor variant="dark" />
         </div>
